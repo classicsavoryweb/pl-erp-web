@@ -61,6 +61,7 @@ const EmployeeOffenseForm = ({
             date_memo_three: "",
             remarks_two: "",
             remarks_three: "",
+            subcategory: "all"
         },
         validateOnChange: false,
         validationSchema: Yup.object().shape({
@@ -162,6 +163,7 @@ const EmployeeOffenseForm = ({
                     error={formHandler.errors.offense_id}
                     onChange={formHandler.handleChange}
                     placeholder="select offense"
+                    subcategory={formHandler.values.subcategory}
                 />
                 <Dropdown
                     label="Transgression"
@@ -169,7 +171,10 @@ const EmployeeOffenseForm = ({
                     name="transgression"
                     value={formHandler.values.transgression || ""}
                     error={formHandler.errors.transgression}
-                    onChange={formHandler.handleChange}
+                    onChange={(e) => {
+                        formHandler.handleChange(e);
+                        formHandler.setFieldValue("subcategory", e.target.value);
+                    }}
                     placeholder="select transgression"
                     options={[
                         {label: "Magaan na Paglabag", value: "Magaan na Paglabag"},
@@ -187,14 +192,14 @@ const EmployeeOffenseForm = ({
                     error={formHandler.errors.repetition}
                     onChange={formHandler.handleChange}
                     options={[
-                        {label: "1st", value: "1st"},
-                        {label: "2nd", value: "2nd"},
-                        {label: "3rd", value: "3rd"},
-                        {label: "4th", value: "4th"},
-                        {label: "5th", value: "5th"},
-                        {label: "6th", value: "6th"},
-                        {label: "7th", value: "7th"},
-                        {label: "8th", value: "8th"},
+                        {label: "1st Offense", value: "1st"},
+                        {label: "2nd Offense", value: "2nd"},
+                        {label: "3rd Offense", value: "3rd"},
+                        {label: "4th Offense", value: "4th"},
+                        {label: "5th Offense", value: "5th"},
+                        {label: "6th Offense", value: "6th"},
+                        {label: "7th Offense", value: "7th"},
+                        {label: "8th Offense", value: "8th"},
                     ]}
                 />
             </Grid>

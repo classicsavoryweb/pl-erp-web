@@ -12,6 +12,7 @@ interface SelectInterface {
     error?: string;
     value?: string | number;
     required?: boolean;
+    subcategory?: string;
 }
 
 const OffenseDropDown = ({
@@ -21,14 +22,17 @@ const OffenseDropDown = ({
     onChange,
     error,
     value,
-    required = false
+    required = false,
+    subcategory = "all"
 }: SelectInterface) => {
 
     const api = useApiCall();
 
     useAsyncEffect(() => {
         api.setLoading(true);
-        getOffenses()
+        getOffenses({
+            subcategory
+        })
         .then((resp) => {
             if (!resp.error) {
                 const newDataset = resp.data.offenses.map((offenses: any) => {
@@ -43,7 +47,7 @@ const OffenseDropDown = ({
         .finally(() => {
             api.setLoading(false);
         });
-    }, []);
+    }, [subcategory]);
 
     return (
         <SearchableDropDown
