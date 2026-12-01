@@ -7,7 +7,7 @@ interface SanctionStore {
     getSanctions: () => Promise<void>;
 }
 
-export const useOffenceSanctionStore = create<SanctionStore>()((set, get) => ({
+export const useSanctionStore = create<SanctionStore>()((set, get) => ({
     sanction: [],
     loading: false,
 
