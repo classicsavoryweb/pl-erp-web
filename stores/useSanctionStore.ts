@@ -18,7 +18,6 @@ export const useOffenceSanctionStore = create<SanctionStore>()((set, get) => ({
             set({ loading: true });
 
             const resp = await fetchSanctions();
-            console.log(resp.data,'test');
 
             if (!resp.error) {
                 set({
