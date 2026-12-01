@@ -1,9 +1,8 @@
 "use cient";
 
-import { getOffenses } from "@/api/offenses";
 import SearchableDropDown from "@/components/common/SearchableDropDown";
-import { useApiCall } from "@/hooks/api-call";
-import { useAsyncEffect } from "@/hooks/async-effect";
+import { useEffect } from "react";
+import { useOffenseStore } from "@/stores/useOffenseStore";
 interface SelectInterface {
     label: string;
     placeholder?: string;
@@ -26,7 +25,7 @@ const OffenseDropDown = ({
     subcategory = "all"
 }: SelectInterface) => {
 
-    const api = useApiCall();
+    const {offense, loading, getOffenses} = useOffenseStore();
 
     useAsyncEffect(() => {
         api.setLoading(true);
@@ -57,8 +56,8 @@ const OffenseDropDown = ({
             onChange={onChange}
             error={error}
             value={value}
-            loading={api.loading}
-            options={api.dataSet}
+            loading={loading}
+            options={options}
             required={required}
         />
     );

@@ -1,9 +1,10 @@
-"use cient";
 
-import { getSanctions } from "@/api/offenses";
+"use client";
+
 import SearchableDropDown from "@/components/common/SearchableDropDown";
-import { useApiCall } from "@/hooks/api-call";
-import { useAsyncEffect } from "@/hooks/async-effect";
+import { useEffect } from "react";
+import { useOffenceSanctionStore } from "@/stores/useOffenseSanctionStore";
+
 interface SelectInterface {
     label: string;
     placeholder?: string;
@@ -24,26 +25,16 @@ const SanctionDropDown = ({
     required = false
 }: SelectInterface) => {
 
-    const api = useApiCall();
+    const { sanction, loading, getSanctions } = useOffenceSanctionStore();
 
-    useAsyncEffect(() => {
-        api.setLoading(true);
-        getSanctions()
-        .then((resp) => {
-            if (!resp.error) {
-                const newDataset = resp.data.sanctions.map((offenses: any) => {
-                    return {
-                        label: offenses.description,
-                        value: offenses.id
-                    };
-                });
-                api.setDataSet(newDataset);
-            }
-        })
-        .finally(() => {
-            api.setLoading(false);
-        });
-    }, []);
+    useEffect(() => {
+        getSanctions();
+    }, [getSanctions]);
+
+    const options = sanction.map((offense: any) => ({
+        label: offense.description,
+        value: offense.id
+    }));
 
     return (
         <SearchableDropDown
@@ -53,8 +44,8 @@ const SanctionDropDown = ({
             onChange={onChange}
             error={error}
             value={value}
-            loading={api.loading}
-            options={api.dataSet}
+            loading={loading}
+            options={options}
             required={required}
         />
     );
