@@ -1,9 +1,8 @@
 "use cient";
 
-import { getOffenses } from "@/api/offenses";
 import SearchableDropDown from "@/components/common/SearchableDropDown";
-import { useApiCall } from "@/hooks/api-call";
-import { useAsyncEffect } from "@/hooks/async-effect";
+import { useEffect } from "react";
+import { useOffenseStore } from "@/stores/useOffenseStore";
 interface SelectInterface {
     label: string;
     placeholder?: string;
@@ -24,26 +23,16 @@ const OffenseDropDown = ({
     required = false
 }: SelectInterface) => {
 
-    const api = useApiCall();
+    const {offense, loading, getOffenses} = useOffenseStore();
 
-    useAsyncEffect(() => {
-        api.setLoading(true);
-        getOffenses()
-        .then((resp) => {
-            if (!resp.error) {
-                const newDataset = resp.data.offenses.map((offenses: any) => {
-                    return {
-                        label: offenses.description,
-                        value: offenses.id
-                    };
-                });
-                api.setDataSet(newDataset);
-            }
-        })
-        .finally(() => {
-            api.setLoading(false);
-        });
-    }, []);
+    useEffect(() => {
+        getOffenses();
+    },[getOffenses]);
+
+    const options = offense.map((offense:any) => ({
+        label:offense.description,
+        value:offense.id
+    }))
 
     return (
         <SearchableDropDown
@@ -53,8 +42,8 @@ const OffenseDropDown = ({
             onChange={onChange}
             error={error}
             value={value}
-            loading={api.loading}
-            options={api.dataSet}
+            loading={loading}
+            options={options}
             required={required}
         />
     );
