@@ -3,7 +3,7 @@
 import { getSanctions } from "@/api/offenses";
 import SearchableDropDown from "@/components/common/SearchableDropDown";
 import { useEffect } from "react";
-import { useOffenceSanctionStore } from "@/stores/useSanctionStore";
+import { useSanctionStore } from "@/stores/useSanctionStore";
 interface SelectInterface {
     label: string;
     placeholder?: string;
@@ -24,7 +24,7 @@ const SanctionDropDown = ({
     required = false
 }: SelectInterface) => {
 
-    const { sanction, loading, getSanctions } = useOffenceSanctionStore();
+    const { sanction, loading, getSanctions } = useSanctionStore();
 
     useEffect(() => {
         getSanctions();
@@ -44,7 +44,7 @@ const SanctionDropDown = ({
             error={error}
             value={value}
             loading={loading}
-            options={sanction}
+            options={options}
             required={required}
         />
     );
