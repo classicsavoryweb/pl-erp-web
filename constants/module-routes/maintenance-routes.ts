@@ -56,6 +56,11 @@ export const maintenanceRoutes: Route[] = [
                         pathname: "/maintenance/organization/positions",
                         permission: "view_positions"
                     },
+                    {
+                        name: "BDO Branches",
+                        pathname: "/maintenance/organization/bdo-branches",
+                        permission: "view_bdo_branches"
+                    },
                     // {
                     //     name: "Stations",
                     //     pathname: "/maintenance/organization/stations",
