@@ -107,7 +107,7 @@ const CreateReportCoeRequestForm = ({
                         setStatus(employeeDetails.status);
                         setEmployment(employeeDetails.employee_status.description);
                         createFormHandler.setFieldValue("employee", employeeDetails);
-                        createFormHandler.setFieldValue("coe_format", employeeDetails.status === "active" ? "Normal Format" : "With Compensation");
+                        createFormHandler.setFieldValue("coe_format", employeeDetails.status === "active" ? "With Compensation" : "Normal Format");
                         createFormHandler.setFieldValue("employee_number", employeeDetails.employee_number);
                         createFormHandler.setFieldValue("coe_reason", "whatever legal purpose it may serve");
                     }}
