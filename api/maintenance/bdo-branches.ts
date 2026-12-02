@@ -12,7 +12,7 @@ export const getAllBdoBranches = async (payload?: {}) => {
 
 export const exportAllBdoBranches = async (payload?: {}) => {
     const resData = await axiosHelper({
-        func_path: "/export-all-bdo-branches",
+        func_path: "/export-bdo-branches",
         method: "GET",
         payload: payload,
         responseType: "blob",
