@@ -625,8 +625,7 @@ const CoePDF = ({
                     </View> 
                     <View style={styles.sectiontwo}>
                         <Text hyphenationCallback={(word: string) => [word]}>
-                
-                            Furthermore {data.gender === "Male" ? "he" : "she"} received the following additional renumeration other than the monthly salary during the twelve month period ended and benefits
+                            Furthermore, {data.gender === "Male" ? "he" : "she"} received the following additional renumeration and benefits, apart from his monthly salary, during the twelve-month period.
                         </Text>
                     </View>
                    <View style={styles.sectiontwo}>
