@@ -711,6 +711,7 @@ const FirstContract = ({ data }: CoeInterface) => {
                     </Text>
                 </View>
             </Page>
+            {data.bdo_branches?.length > 0 && (
              <Page
                 size={[612, 700]}
                 style={{
@@ -972,6 +973,7 @@ const FirstContract = ({ data }: CoeInterface) => {
                     </Text>
                 </View>
             </Page>
+            )}
         </Document>
     </PDFViewer>
     )
