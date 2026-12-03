@@ -12,27 +12,29 @@ const styles = StyleSheet.create({
         paddingLeft: 81,
         paddingRight: 81,
         paddingBottom: 40,
-        fontSize: 10,
-        lineHeight: 2,
-        textAlign: 'justify'
+        fontSize: 11,
+        lineHeight: 1.8,
+        textAlign: 'justify',
+        
     },
      pageWithCompen: {
         paddingTop: 20,
         paddingLeft: 81,
         paddingRight: 81,
         paddingBottom: 40,
-        fontSize: 10,
-        lineHeight: 2,
+        fontSize: 11,
+        lineHeight: 1.8,
         textAlign: 'justify'
+        
     },
     textTitle: {
         textAlign: 'center',
         fontSize: 20,
-        marginBottom: 20,
+        marginBottom: 30,
         fontWeight: 'bold',
         textTransform: 'uppercase',
         letterSpacing: 4,
-        color:'#1E40AF',
+        color:'#ff0000',
         textDecoration:'underline'
     },
     positionSection: {
@@ -44,14 +46,9 @@ const styles = StyleSheet.create({
     },
     signature: {
         marginTop: 90,
-        alignSelf: 'flex-end',
-        textAlign: 'center',
+        alignSelf: 'flex-start',
+        textAlign: 'left',
         width:150,
-    },
-    paragraph: {
-        fontSize: 11,
-        marginBottom: 8,
-        lineHeight: 1.4,
     },
     header: {
         textAlign: 'center',
@@ -60,7 +57,6 @@ const styles = StyleSheet.create({
         textTransform: 'uppercase',
     },
     bold: {
-        fontWeight: "bold",
         marginBottom: 0,
     },
     withCompenTitle:{
@@ -68,9 +64,8 @@ const styles = StyleSheet.create({
         fontSize: 14,
         marginBottom: 15,
         fontWeight: 'bold',
-        fontStyle:"italic",
         textTransform: 'uppercase',
-        color:'#1E40AF',
+        color:'#ff0000',
         textDecoration:'underline'
     },
     sectiontwo: {
@@ -173,8 +168,8 @@ const CoePDF = ({
                         ?
                         <>
                             <View style={styles.section}>
-                                <Text style={styles.paragraph} hyphenationCallback={(word: string) => [word]}>
-                                    {INDENT}
+                                <Text hyphenationCallback={(word: string) => [word]}>
+                                    
                                     This is to certify that <Text style={styles.bold}>{data.gender === "Male" ? "Mr." : "Ms."} {data.first_name + " " + data.middle_initial + data.last_name}</Text> will be on Vacation leave from {data.leave_from} to {data.leave_to+" "}
                                      for {data.gender === "Male" ? "his" : "her"} {data.purpose}.
                                 </Text>
@@ -183,9 +178,9 @@ const CoePDF = ({
                         :
                         <>
                             <View style={styles.section}>
-                                <Text style={styles.paragraph} hyphenationCallback={(word: string) => [word]}>
-                                    {INDENT}
-                                    This is to certify that <Text style={styles.bold}>{data.gender === "Male" ? "Mr." : "Ms."} {data.first_name + " " + data.middle_initial + data.last_name}</Text> was currently employed <Text style={styles.bold}>{process.env.NEXT_PUBLIC_COMPANY} </Text> 
+                                <Text hyphenationCallback={(word: string) => [word]}>
+                                 
+                                    This is to certify that <Text style={{fontWeight:'Bold'}}>{data.gender === "Male" ? "Mr." : "Ms."} {data.first_name + " " + data.middle_initial + data.last_name}</Text> is currently employed by <Text>{process.env.NEXT_PUBLIC_COMPANY}</Text>, 
                                     holding the position of:
                                 </Text>
                             </View> 
@@ -197,10 +192,9 @@ const CoePDF = ({
                         {data.positions?.map((item: any, index: number) => (
                             <Text
                                 key={index}
-                                style={styles.paragraph}
                                 hyphenationCallback={(word: string) => [word]}
                             >
-                                <Text style={{ fontWeight: 'bold', textTransform: 'uppercase' }}>
+                                <Text style={{ textTransform: 'uppercase' }}>
                                      {INDENT}
                                     {item.position}
                                 </Text>
@@ -213,23 +207,23 @@ const CoePDF = ({
                     </View>                
                     { data.include_salary === "Yes" &&
                         <View style={styles.section}>
-                            <Text style={styles.paragraph} hyphenationCallback={(word: string) => [word]}>
-                                {INDENT}
-                                {data.gender === "Male" ? "Mr." : "Ms."} {data.last_name} is receiving a monthly basic salary amounting to Pesos: {data.salary} exclusive of performance incentive.
+                            <Text hyphenationCallback={(word: string) => [word]}>
+                               
+                                {data.gender === "Male" ? "Mr." : "Ms."} {data.last_name} is receiving a monthly basic salary amounting of {data.salary} exclusive of performance incentive.
                             </Text>
                         </View>
                     }
 
                     <View style={styles.section}>
-                        <Text    style={styles.paragraph} hyphenationCallback={(word: string) => [word]}>
-                            {INDENT}
-                            That the person has been cleared of any monetary accountability in any manner whatsoever with regards to his employment.
+                        <Text hyphenationCallback={(word: string) => [word]}>
+                        
+                            The employee has been cleared of any monetary accountability in any manner whatsoever with regards to {data.gender === "Male" ? "his" : "her"} employment.
                         </Text>
                     </View>
 
                     <View style={styles.section}>
-                        <Text    style={styles.paragraph} hyphenationCallback={(word: string) => [word]}>
-                            {INDENT}
+                        <Text hyphenationCallback={(word: string) => [word]}>
+                           
                             This certification is being issued upon the request of {data.gender === "Male" ? "Mr." : "Ms."} {data.last_name} {data.purpose === "whatever legal purpose it may serve" ? "for" : "in relation to"}{data.purpose !== "whatever legal purpose it may serve" && (data.gender === "Male" ? " his" : " her")}
                             {" " + data.purpose}.
                         </Text> 
@@ -239,7 +233,7 @@ const CoePDF = ({
                 { data.employee_status === "inactive" &&
                     <>
                         <View style={styles.section}>
-                            <Text style={styles.paragraph} hyphenationCallback={(word: string) => [word]}>
+                            <Text hyphenationCallback={(word: string) => [word]}>
                                 {INDENT}
                                 This is to certify that <Text style={styles.bold}>{data.gender === "Male" ? "Mr." : "Ms."} {data.first_name + " " + data.middle_initial + data.last_name}</Text> was formerly employed by <Text style={styles.bold}>{process.env.NEXT_PUBLIC_COMPANY}</Text> as {data.positions.length === 1 && <><Text style={styles.bold}>{data.current_position} from {data.date_of_stay}. </Text></>}
                             </Text>
@@ -258,8 +252,8 @@ const CoePDF = ({
 
                         { data.include_salary === "Yes" &&
                             <View style={styles.section}>
-                                <Text style={styles.paragraph} hyphenationCallback={(word: string) => [word]}>
-                                    {INDENT}
+                                <Text hyphenationCallback={(word: string) => [word]}>
+                                  
                                     {data.gender === "Male" ? "Mr." : "Ms."} {data.last_name} is receiving a monthly basic salary amounting to Pesos: {data.salary} exclusive of performance incentive.
                                 </Text>
                             </View>
@@ -269,14 +263,14 @@ const CoePDF = ({
                             ?
                             <View style={styles.section}>
                                 <Text hyphenationCallback={(word: string) => [word]}>
-                                    {INDENT}
+                                    
                                     For further verification regarding {data.gender === "Male" ? "his " : "her "}performance and other employment records, please feel free to reach us at {process.env.NEXT_PUBLIC_HR_CONTACT} or email us at {process.env.NEXT_PUBLIC_HR_EMAIL}.
                                 </Text>
                             </View>
                             :
                             <View style={styles.section}>
                                 <Text hyphenationCallback={(word: string) => [word]}>
-                                    {INDENT}
+                           
                                     Should you need to verify any information or do background checking, please email us at
                                     {process.env.NEXT_PUBLIC_HR_EMAIL}.
                                 </Text>
@@ -285,7 +279,7 @@ const CoePDF = ({
 
                         <View style={styles.section}>
                             <Text hyphenationCallback={(word: string) => [word]}>
-                                {INDENT}
+                             
                                 This certification is being issued upon the request of {data.gender === "Male" ? "Mr." : "Ms."} {data.last_name} {data.purpose === "whatever legal purpose it may serve" ? "for" : "in relation to"}{data.purpose !== "whatever legal purpose it may serve" && (data.gender === "Male" ? " his" : " her")}
                                 {" " + data.purpose}.
                             </Text>
@@ -293,12 +287,12 @@ const CoePDF = ({
                     </>
                 }
                 <View style={styles.section}>
-                    <Text style={{...styles.bold, fontSize: 11,}}>{INDENT}Given this {moment().format('Do [day of] MMMM YYYY')}</Text>
+                    <Text>Given this {moment().format('Do [day of] MMMM YYYY')}.</Text>
                 </View>
                 
                 <View style={styles.signature}>
-                    <Text style={{...styles.bold,borderTop: 1,}}>{process.env.NEXT_PUBLIC_HR_ADMIN_SIGNATORY}</Text>
-                    <Text style={{...styles.bold,marginTop: -5}}>{process.env.NEXT_PUBLIC_HR_ADMIN_POSITION}</Text>
+                    <Text style={{...styles.bold,fontWeight:'Bold'}}>{process.env.NEXT_PUBLIC_HR_ADMIN_SIGNATORY}</Text>
+                    <Text style={{...styles.bold}}>{process.env.NEXT_PUBLIC_HR_ADMIN_POSITION}</Text>
                 </View>
                 <View
                     style={{
@@ -393,9 +387,9 @@ const CoePDF = ({
                         ?
                         <>
                             <View style={styles.section}>
-                                <Text style={styles.paragraph} hyphenationCallback={(word: string) => [word]}>
+                                <Text hyphenationCallback={(word: string) => [word]}>
                                     {INDENT}
-                                    This is to certify that <Text style={styles.bold}>{data.gender === "Male" ? "Mr." : "Ms."} {data.first_name + " " + data.middle_initial + data.last_name}</Text> will be on Vacation leave from {data.leave_from} to {data.leave_to+" "}
+                                    This is to certify that <Text style={{fontWeight:'Bold'}}>{data.gender === "Male" ? "Mr." : "Ms."} {data.first_name + " " + data.middle_initial + data.last_name}</Text> will be on Vacation leave from {data.leave_from} to {data.leave_to+" "}
                                      for {data.gender === "Male" ? "his" : "her"} {data.purpose}.
                                 </Text>
                             </View>
@@ -403,9 +397,9 @@ const CoePDF = ({
                         :
                         <>
                             <View style={styles.section}>
-                                <Text style={styles.paragraph} hyphenationCallback={(word: string) => [word]}>
-                                    {INDENT}
-                                    This is to certify that <Text>{data.gender === "Male" ? "Mr." : "Ms."} {data.first_name + " " + data.middle_initial + data.last_name}</Text> has been <Text>{data.employment_status}</Text> employee with this <Text>{process.env.NEXT_PUBLIC_COMPANY}</Text> as a <Text>{data.current_position}</Text> for a period of since <Text>______________</Text> until <Text>______________</Text> .Her last assignment was at <Text>{data.current_branch}</Text>.
+                                <Text hyphenationCallback={(word: string) => [word]}>
+                                   
+                                    This is to certify that <Text style={{fontWeight:'Bold'}}>{data.gender === "Male" ? "Mr." : "Ms."} {data.first_name + " " + data.middle_initial + data.last_name}</Text> has been a probationary employee with <Text>{process.env.NEXT_PUBLIC_COMPANY}</Text> as a <Text>{data.current_position}</Text> for a period of <Text>______________</Text> until <Text>______________</Text> .{data.gender === "Male" ? "His" : "Her"} last assignment was at <Text>{data.current_branch}</Text>.
                                 </Text>
                             </View> 
                         </>
@@ -413,23 +407,23 @@ const CoePDF = ({
                     }                    
                     { data.include_salary === "Yes" &&
                         <View style={styles.section}>
-                            <Text style={styles.paragraph} hyphenationCallback={(word: string) => [word]}>
-                                {INDENT}
-                                {data.gender === "Male" ? "Mr." : "Ms."} {data.last_name} is receiving a monthly basic salary amounting to Pesos: {data.salary} exclusive of performance incentive.
+                            <Text hyphenationCallback={(word: string) => [word]}>
+                                
+                                {data.gender === "Male" ? "Mr." : "Ms."} {data.last_name} is receiving a monthly basic salary amounting of {data.salary} exclusive of performance incentive.
                             </Text>
                         </View>
                     }
 
                     <View style={styles.section}>
-                        <Text style={styles.paragraph} hyphenationCallback={(word: string) => [word]}>
-                            {INDENT}
+                        <Text hyphenationCallback={(word: string) => [word]}>
+                          
                             That the subject person has been cleared of any monetary accountability in any manner whatsoever with regards to her employment
                         </Text>
                     </View>
 
                     <View style={styles.section}>
-                        <Text style={styles.paragraph} hyphenationCallback={(word: string) => [word]}>
-                            {INDENT}
+                        <Text hyphenationCallback={(word: string) => [word]}>
+                            
                             This certification is being issued upon the request of <Text>{data.gender === "Male" ? "Mr." : "Ms."} {data.last_name}</Text> {data.purpose === "whatever legal purpose it may serve" ? "for" : "in relation to"}{data.purpose !== "whatever legal purpose it may serve" && (data.gender === "Male" ? " his" : " her")}
                             {" " + data.purpose}.
                         </Text> 
@@ -439,9 +433,9 @@ const CoePDF = ({
                 { data.employee_status === "inactive" &&
                     <>
                         <View style={styles.section}>
-                            <Text style={styles.paragraph} hyphenationCallback={(word: string) => [word]}>
-                                {INDENT}
-                                This is to certify that <Text style={styles.paragraph}>{data.gender === "Male" ? "Mr." : "Ms."} {data.first_name + " " + data.middle_initial + data.last_name}</Text> was formerly employed by <Text style={styles.paragraph}>{process.env.NEXT_PUBLIC_COMPANY}</Text> as {data.positions.length === 1 && <><Text style={styles.paragraph}>{data.current_position} from {data.date_of_stay}. </Text></>}
+                            <Text hyphenationCallback={(word: string) => [word]}>
+                               
+                                This is to certify that <Text style={{fontWeight:'Bold'}}>{data.gender === "Male" ? "Mr." : "Ms."} {data.first_name + " " + data.middle_initial + data.last_name}</Text> was formerly employed by <Text>{process.env.NEXT_PUBLIC_COMPANY}</Text> as {data.positions.length === 1 && <><Text>{data.current_position} from {data.date_of_stay}. </Text></>}
                             </Text>
                         </View>
                         
@@ -458,8 +452,8 @@ const CoePDF = ({
 
                         { data.include_salary === "Yes" &&
                             <View style={styles.section}>
-                                <Text style={styles.paragraph} hyphenationCallback={(word: string) => [word]}>
-                                    {INDENT}
+                                <Text hyphenationCallback={(word: string) => [word]}>
+                                  
                                     {data.gender === "Male" ? "Mr." : "Ms."} {data.last_name} is receiving a monthly basic salary amounting to Pesos: {data.salary} exclusive of performance incentive.
                                 </Text>
                             </View>
@@ -469,14 +463,14 @@ const CoePDF = ({
                             ?
                             <View style={styles.section}>
                                 <Text hyphenationCallback={(word: string) => [word]}>
-                                    {INDENT}
+                              
                                     For further verification regarding {data.gender === "Male" ? "his " : "her "}performance and other employment records, please feel free to reach us at {process.env.NEXT_PUBLIC_HR_CONTACT} or email us at {process.env.NEXT_PUBLIC_HR_EMAIL}.
                                 </Text>
                             </View>
                             :
                             <View style={styles.section}>
                                 <Text hyphenationCallback={(word: string) => [word]}>
-                                    {INDENT}
+                                    
                                     Should you need to verify any information or do background checking, please email us at
                                     {process.env.NEXT_PUBLIC_HR_EMAIL}.
                                 </Text>
@@ -485,7 +479,7 @@ const CoePDF = ({
 
                         <View style={styles.section}>
                             <Text hyphenationCallback={(word: string) => [word]}>
-                                {INDENT}
+                               
                                 This certification is being issued upon the request of {data.gender === "Male" ? "Mr." : "Ms."} {data.last_name} {data.purpose === "whatever legal purpose it may serve" ? "for" : "in relation to"}{data.purpose !== "whatever legal purpose it may serve" && (data.gender === "Male" ? " his" : " her")}
                                 {" " + data.purpose}.
                             </Text>
@@ -494,12 +488,12 @@ const CoePDF = ({
                 }
 
                 <View style={styles.section}>
-                    <Text style={styles.paragraph}>{INDENT}Given this {moment().format('Do [day of] MMMM YYYY')}</Text>
+                    <Text>Given this {moment().format('Do [day of] MMMM YYYY')}.</Text>
                 </View>
                 
                 <View style={styles.signature}>
-                    <Text style={{...styles.bold,borderTop: 1,}}>{process.env.NEXT_PUBLIC_HR_ADMIN_SIGNATORY}</Text>
-                    <Text style={{...styles.bold,marginTop: -5}}>{process.env.NEXT_PUBLIC_HR_ADMIN_POSITION}</Text>
+                    <Text style={{...styles.bold,fontWeight:'bold',}}>{process.env.NEXT_PUBLIC_HR_ADMIN_SIGNATORY}</Text>
+                    <Text style={{...styles.bold}}>{process.env.NEXT_PUBLIC_HR_ADMIN_POSITION}</Text>
                 </View>
                 <View
                     style={{
@@ -593,9 +587,9 @@ const CoePDF = ({
                         ?
                         <>
                             <View style={styles.sectiontwo}>
-                                <Text style={styles.paragraph} hyphenationCallback={(word: string) => [word]}>
-                                    {INDENT}
-                                    This is to certify that <Text style={styles.bold}>{data.gender === "Male" ? "Mr." : "Ms."} {data.first_name + " " + data.middle_initial + data.last_name}</Text> will be on Vacation leave from {data.leave_from} to {data.leave_to+" "}
+                                <Text hyphenationCallback={(word: string) => [word]}>
+                                    
+                                    This is to certify that <Text style={{ fontWeight:'Bold'}}>{data.gender === "Male" ? "Mr." : "Ms."} {data.first_name + " " + data.middle_initial + data.last_name}</Text> will be on Vacation leave from {data.leave_from} to {data.leave_to+" "}
                                      for {data.gender === "Male" ? "his" : "her"} {data.purpose}.
                                 </Text>
                             </View>
@@ -603,9 +597,9 @@ const CoePDF = ({
                         :
                         <>
                             <View style={styles.sectiontwo}>
-                                <Text style={styles.paragraph} hyphenationCallback={(word: string) => [word]}>
-                                    {INDENT}
-                                    This is to certify that <Text>{data.gender === "Male" ? "Mr." : "Ms."} {data.first_name + " " + data.middle_initial + data.last_name}</Text> is an employee of <Text>{process.env.NEXT_PUBLIC_COMPANY}</Text> and presently holding a permanent appointment with the position of <Text >{data.current_position}</Text> since <Text >{data.date_of_stay}</Text>.
+                                <Text hyphenationCallback={(word: string) => [word]}>
+                
+                                    This is to certify that <Text style={{ fontWeight:'Bold'}}>{data.gender === "Male" ? "Mr." : "Ms."} {data.first_name + " " + data.middle_initial + data.last_name}</Text> is an employee of <Text>{process.env.NEXT_PUBLIC_COMPANY}</Text> and presently holding a permanent appointment with the position of <Text >{data.current_position}</Text> since <Text >{data.date_of_stay}</Text>.
                                 </Text>
                             </View> 
                         </>
@@ -613,48 +607,48 @@ const CoePDF = ({
                     }                    
                     { data.include_salary === "Yes" &&
                         <View style={styles.section}>
-                            <Text style={styles.paragraph} hyphenationCallback={(word: string) => [word]}>
-                                {INDENT}
-                                {data.gender === "Male" ? "Mr." : "Ms."} {data.last_name} is receiving a monthly basic salary amounting to Pesos: {data.salary} exclusive of performance incentive.
+                            <Text hyphenationCallback={(word: string) => [word]}>
+                               
+                                {data.gender === "Male" ? "Mr." : "Ms."} {data.last_name} is receiving a monthly basic salary amounting of {data.salary} exclusive of performance incentive.
                             </Text>
                         </View>
                     }
                     <View style={styles.sectiontwo}>
-                        <Text style={styles.paragraph} hyphenationCallback={(word: string) => [word]}>
-                            {INDENT}
-                            Her present compensation are as follows:
+                        <Text hyphenationCallback={(word: string) => [word]}>
+                    
+                            {data.gender === "Male" ? "His" : "Her"} present compensation are as follows:
                         </Text>
                     </View>
                      <View style={styles.sectiontwo}>
                             <View style={{ flexDirection: 'row', marginBottom: 5 }}>
-                                <Text style={{...styles.paragraph, width: 180 }}>Monthly Salary{"   "}</Text>
-                                <Text style={styles.paragraph}> P{Number(data.current_salary).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})} /mo</Text>
+                                <Text style={{ width: 180 }}>{INDENT}Monthly Salary{"   "}</Text>
+                                <Text > P{Number(data.current_salary).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})} /mo</Text>
                             </View>
                     </View> 
                     <View style={styles.sectiontwo}>
-                        <Text style={styles.paragraph} hyphenationCallback={(word: string) => [word]}>
-                            {INDENT}
-                            Further she received the following additional renumeration other than the above during the twelve month period ended and benefits
+                        <Text hyphenationCallback={(word: string) => [word]}>
+                
+                            Furthermore {data.gender === "Male" ? "he" : "she"} received the following additional renumeration other than the monthly salary during the twelve month period ended and benefits
                         </Text>
                     </View>
                    <View style={styles.sectiontwo}>
                         <View style={{ flexDirection: 'row', marginBottom: 5 }}>
-                            <Text style={{ ...styles.paragraph ,width: 180 }}>13th Month Pay</Text>
+                            <Text style={{ width: 180 }}>{INDENT}13th Month Pay</Text>
                             <Text>P _______________ </Text>
                         </View>
                         <View style={{ flexDirection: 'row', marginBottom: 5 }}>
-                            <Text style={{ ...styles.paragraph ,width: 180 }}>Vacation Leave 10 Days</Text>
+                            <Text style={{ width: 180 }}>{INDENT}Vacation Leave 10 Days</Text>
                             <Text>P _______________ </Text>
                         </View>
 
                         <View style={{ flexDirection: 'row', marginBottom: 5 }}>
-                            <Text style={{ ...styles.paragraph ,width: 180 }}>Sick Leave 10 Days</Text>
+                            <Text style={{ width: 180 }}>{INDENT}Sick Leave 10 Days</Text>
                             <Text>P _______________ </Text>
                         </View>
                     </View>
                      <View style={styles.section}>
-                        <Text style={styles.paragraph} hyphenationCallback={(word: string) => [word]}>
-                            {INDENT}
+                        <Text hyphenationCallback={(word: string) => [word]}>
+                            
                             This certification is being issued upon the request of {data.gender === "Male" ? "Mr." : "Ms."} {data.last_name} {data.purpose === "whatever legal purpose it may serve" ? "for" : "in relation to"}{data.purpose !== "whatever legal purpose it may serve" && (data.gender === "Male" ? " his" : " her")}
                             {" " + data.purpose}.
                         </Text>
@@ -664,7 +658,7 @@ const CoePDF = ({
                 { data.employee_status === "inactive" &&
                     <>
                         <View style={styles.section}>
-                            <Text style={styles.paragraph} hyphenationCallback={(word: string) => [word]}>
+                            <Text hyphenationCallback={(word: string) => [word]}>
                                 {INDENT}
                                 This is to certify that <Text style={styles.bold}>{data.gender === "Male" ? "Mr." : "Ms."} {data.first_name + " " + data.middle_initial + data.last_name}</Text> was formerly employed by <Text style={styles.bold}>{process.env.NEXT_PUBLIC_COMPANY}</Text> as {data.positions.length === 1 && <><Text style={styles.bold}>{data.current_position} from {data.date_of_stay}. </Text></>}
                             </Text>
@@ -683,7 +677,7 @@ const CoePDF = ({
 
                         { data.include_salary === "Yes" &&
                             <View style={styles.section}>
-                                <Text style={styles.paragraph} hyphenationCallback={(word: string) => [word]}>
+                                <Text hyphenationCallback={(word: string) => [word]}>
                                     {INDENT}
                                     {data.gender === "Male" ? "Mr." : "Ms."} {data.last_name} is receiving a monthly basic salary amounting to Pesos: {data.salary} exclusive of performance incentive.
                                 </Text>
@@ -708,7 +702,7 @@ const CoePDF = ({
                             </View>
                         }
 
-                        <View style={styles.section}>
+                        <View style={{...styles.section,marginBottom:-10}}>
                             <Text hyphenationCallback={(word: string) => [word]}>
                                 {INDENT}
                                 This certification is being issued upon the request of {data.gender === "Male" ? "Mr." : "Ms."} {data.last_name} {data.purpose === "whatever legal purpose it may serve" ? "for" : "in relation to"}{data.purpose !== "whatever legal purpose it may serve" && (data.gender === "Male" ? " his" : " her")}
@@ -719,12 +713,13 @@ const CoePDF = ({
                 }
 
                 <View style={styles.section}>
-                    <Text style={styles.paragraph}>{INDENT}Given this {moment().format('Do [day of] MMMM YYYY')}</Text>
+                    <Text>Given this {moment().format('Do [day of] MMMM YYYY')}</Text>
                 </View>
-                <View style={{...styles.signature, marginTop:60}}>
-                    <Text style={{...styles.paragraph,borderTop: 1, fontWeight:"Bold",marginBottom:0,marginTop:1}}>{process.env.NEXT_PUBLIC_HR_ADMIN_SIGNATORY}</Text>
-                    <Text style={{...styles.paragraph, fontWeight:"Bold",marginTop:0 }}>{process.env.NEXT_PUBLIC_HR_ADMIN_POSITION}</Text>
+                <View style={{...styles.signature, marginTop:40}}>
+                    <Text style={{...styles.bold, fontWeight:'Bold'}}>{process.env.NEXT_PUBLIC_HR_ADMIN_SIGNATORY}</Text>
+                    <Text style={{...styles.bold, }}>{process.env.NEXT_PUBLIC_HR_ADMIN_POSITION}</Text>
                 </View>
+               
                 <View
                     style={{
                         position: "absolute",
