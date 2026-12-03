@@ -297,8 +297,8 @@ const CoePDF = ({
                 </View>
                 
                 <View style={styles.signature}>
-                    <Text style={{...styles.bold,borderTop: 1,}}>{process.env.NEXT_PUBLIC_SECONDARY_HR_SIGNATORY}</Text>
-                    <Text style={{...styles.bold,marginTop: -5}}>{process.env.NEXT_PUBLIC_SECONDARY_HR_SIGNATORY_POSITION}</Text>
+                    <Text style={{...styles.bold,borderTop: 1,}}>{process.env.NEXT_PUBLIC_HR_ADMIN_SIGNATORY}</Text>
+                    <Text style={{...styles.bold,marginTop: -5}}>{process.env.NEXT_PUBLIC_HR_ADMIN_POSITION}</Text>
                 </View>
                 <View
                     style={{
@@ -498,8 +498,8 @@ const CoePDF = ({
                 </View>
                 
                 <View style={styles.signature}>
-                    <Text style={{...styles.bold,borderTop: 1,}}>{process.env.NEXT_PUBLIC_SECONDARY_HR_SIGNATORY}</Text>
-                    <Text style={{...styles.bold,marginTop: -5}}>{process.env.NEXT_PUBLIC_SECONDARY_HR_SIGNATORY_POSITION}</Text>
+                    <Text style={{...styles.bold,borderTop: 1,}}>{process.env.NEXT_PUBLIC_HR_ADMIN_SIGNATORY}</Text>
+                    <Text style={{...styles.bold,marginTop: -5}}>{process.env.NEXT_PUBLIC_HR_ADMIN_POSITION}</Text>
                 </View>
                 <View
                     style={{
@@ -722,8 +722,8 @@ const CoePDF = ({
                     <Text style={styles.paragraph}>{INDENT}Given this {moment().format('Do [day of] MMMM YYYY')}</Text>
                 </View>
                 <View style={{...styles.signature, marginTop:60}}>
-                    <Text style={{...styles.paragraph,borderTop: 1, fontWeight:"Bold",marginBottom:0,marginTop:1}}>{process.env.NEXT_PUBLIC_SECONDARY_HR_SIGNATORY}</Text>
-                    <Text style={{...styles.paragraph, fontWeight:"Bold",marginTop:0 }}>{process.env.NEXT_PUBLIC_SECONDARY_HR_SIGNATORY_POSITION}</Text>
+                    <Text style={{...styles.paragraph,borderTop: 1, fontWeight:"Bold",marginBottom:0,marginTop:1}}>{process.env.NEXT_PUBLIC_HR_ADMIN_SIGNATORY}</Text>
+                    <Text style={{...styles.paragraph, fontWeight:"Bold",marginTop:0 }}>{process.env.NEXT_PUBLIC_HR_ADMIN_POSITION}</Text>
                 </View>
                 <View
                     style={{
