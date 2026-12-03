@@ -170,7 +170,7 @@ const CoePDF = ({
                             <View style={styles.section}>
                                 <Text hyphenationCallback={(word: string) => [word]}>
                                     
-                                    This is to certify that <Text style={styles.bold}>{data.gender === "Male" ? "Mr." : "Ms."} {data.first_name + " " + data.middle_initial + data.last_name}</Text> will be on Vacation leave from {data.leave_from} to {data.leave_to+" "}
+                                    This is to certify that <Text style={{fontWeight:'Bold'}}>{data.gender === "Male" ? "Mr." : "Ms."} {data.first_name + " " + data.middle_initial + data.last_name}</Text> will be on Vacation leave from {data.leave_from} to {data.leave_to+" "}
                                      for {data.gender === "Male" ? "his" : "her"} {data.purpose}.
                                 </Text>
                             </View>
@@ -209,15 +209,14 @@ const CoePDF = ({
                         <View style={styles.section}>
                             <Text hyphenationCallback={(word: string) => [word]}>
                                
-                                {data.gender === "Male" ? "Mr." : "Ms."} {data.last_name} is receiving a monthly basic salary amounting of {data.salary} exclusive of performance incentive.
+                                {data.gender === "Male" ? "Mr." : "Ms."} {data.last_name} is receiving a monthly basic salary amounting to {data.salary} exclusive of performance incentive.
                             </Text>
                         </View>
                     }
 
                     <View style={styles.section}>
                         <Text hyphenationCallback={(word: string) => [word]}>
-                        
-                            The employee has been cleared of any monetary accountability in any manner whatsoever with regards to {data.gender === "Male" ? "his" : "her"} employment.
+                            This is also to certify that {data.gender === "Male" ? "Mr." : "Ms."} {data.last_name} has been cleared of any monetary accountability whatsoever with regard to {data.gender === "Male" ? "his" : "her"} employment.
                         </Text>
                     </View>
 
@@ -398,7 +397,7 @@ const CoePDF = ({
                             <View style={styles.section}>
                                 <Text hyphenationCallback={(word: string) => [word]}>
                                    
-                                    This is to certify that <Text style={{fontWeight:'Bold'}}>{data.gender === "Male" ? "Mr." : "Ms."} {data.first_name + " " + data.middle_initial + data.last_name}</Text> has been a probationary employee with <Text>{process.env.NEXT_PUBLIC_COMPANY}</Text> as a <Text>{data.current_position}</Text> for a period of <Text>______________</Text> until <Text>______________</Text> .{data.gender === "Male" ? "His" : "Her"} last assignment was at <Text>{data.current_branch}</Text>.
+                                    This is to certify that <Text style={{fontWeight:'Bold'}}>{data.gender === "Male" ? "Mr." : "Ms."} {data.first_name + " " + data.middle_initial + data.last_name}</Text> has been a probationary employee with <Text>{process.env.NEXT_PUBLIC_COMPANY}</Text> as a <Text>{data.current_position}</Text> for a period of <Text>______________</Text> until <Text>______________</Text> . {data.gender === "Male" ? "His" : "Her"} last assignment was at <Text>{data.current_branch}</Text>.
                                 </Text>
                             </View> 
                         </>
@@ -407,16 +406,14 @@ const CoePDF = ({
                     { data.include_salary === "Yes" &&
                         <View style={styles.section}>
                             <Text hyphenationCallback={(word: string) => [word]}>
-                                
-                                {data.gender === "Male" ? "Mr." : "Ms."} {data.last_name} is receiving a monthly basic salary amounting of {data.salary} exclusive of performance incentive.
+                                {data.gender === "Male" ? "Mr." : "Ms."} {data.last_name} is receiving a monthly basic salary amounting to {data.salary} exclusive of performance incentive.
                             </Text>
                         </View>
                     }
 
                     <View style={styles.section}>
                         <Text hyphenationCallback={(word: string) => [word]}>
-                          
-                            That the subject person has been cleared of any monetary accountability in any manner whatsoever with regards to her employment
+                            This is also to certify that {data.gender === "Male" ? "Mr." : "Ms."} {data.last_name} has been cleared of any monetary accountability whatsoever with regard to {data.gender === "Male" ? "his" : "her"} employment.
                         </Text>
                     </View>
 
@@ -607,7 +604,7 @@ const CoePDF = ({
                         <View style={styles.section}>
                             <Text hyphenationCallback={(word: string) => [word]}>
                                
-                                {data.gender === "Male" ? "Mr." : "Ms."} {data.last_name} is receiving a monthly basic salary amounting of {data.salary} exclusive of performance incentive.
+                                {data.gender === "Male" ? "Mr." : "Ms."} {data.last_name} is receiving a monthly basic salary amounting to {data.salary} exclusive of performance incentive.
                             </Text>
                         </View>
                     }
@@ -657,7 +654,7 @@ const CoePDF = ({
                         <View style={styles.section}>
                             <Text hyphenationCallback={(word: string) => [word]}>
                                 {INDENT}
-                                This is to certify that <Text style={styles.bold}>{data.gender === "Male" ? "Mr." : "Ms."} {data.first_name + " " + data.middle_initial + data.last_name}</Text> was employed by <Text style={styles.bold}>{process.env.NEXT_PUBLIC_COMPANY}</Text> as {data.positions.length === 1 && <><Text style={styles.bold}>{data.current_position} from {data.date_of_stay}. </Text></>}
+                                This is to certify that <Text style={{ fontWeight:'Bold'}}>{data.gender === "Male" ? "Mr." : "Ms."} {data.first_name + " " + data.middle_initial + data.last_name}</Text> was employed by <Text style={styles.bold}>{process.env.NEXT_PUBLIC_COMPANY}</Text> as {data.positions.length === 1 && <><Text style={styles.bold}>{data.current_position} from {data.date_of_stay}. </Text></>}
                             </Text>
                         </View>
                         
@@ -698,7 +695,7 @@ const CoePDF = ({
                             </View>
                         }
 
-                        <View style={{...styles.section,marginBottom:-10}}>
+                        <View style={{...styles.section,marginBottom:20}}>
                             <Text hyphenationCallback={(word: string) => [word]}>
                                 {INDENT}
                                 This certification is being issued upon the request of {data.gender === "Male" ? "Mr." : "Ms."} {data.last_name} {data.purpose === "whatever legal purpose it may serve" ? "for" : "in relation to"}{data.purpose !== "whatever legal purpose it may serve" && (data.gender === "Male" ? " his" : " her")}
