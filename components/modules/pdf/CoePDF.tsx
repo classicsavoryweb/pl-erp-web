@@ -200,8 +200,10 @@ const CoePDF = ({
                                 </Text>
                                 {" from "}
                                 {item.date_start}
-                                {" to "}
-                                {item.date_end}
+                                { (data.positions.length-1) == index
+                                    ? ` up to present`
+                                    : ` to ${item.date_end}`
+                                }
                             </Text>
                         ))}
                     </View>                
@@ -614,12 +616,12 @@ const CoePDF = ({
                             {data.gender === "Male" ? "His" : "Her"} present compensation are as follows:
                         </Text>
                     </View>
-                     <View style={styles.sectiontwo}>
+                     {/* <View style={styles.sectiontwo}>
                             <View style={{ flexDirection: 'row', marginBottom: 5 }}>
                                 <Text style={{ width: 180 }}>{INDENT}Monthly Salary{"   "}</Text>
                                 <Text > P{Number(data.current_salary).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})}</Text>
                             </View>
-                    </View> 
+                    </View>  */}
                     <View style={styles.sectiontwo}>
                         <Text hyphenationCallback={(word: string) => [word]}>
                             Furthermore, {data.gender === "Male" ? "he" : "she"} received the following additional renumeration and benefits, apart from {data.gender === "Male" ? "his" : "her"} monthly salary, during the twelve-month period.
