@@ -252,7 +252,7 @@ const ExtensionContract = ({ data }: CoeInterface) => {
                             textAlign: "center"
                         }}
                     >
-                        {process.env.NEXT_PUBLIC_HR_SIGNATORY?.toUpperCase()} 
+                        {process.env.NEXT_PUBLIC_HR_ADMIN_SIGNATORY?.toUpperCase()} 
                     </Text>
                         <Text
                         style={{

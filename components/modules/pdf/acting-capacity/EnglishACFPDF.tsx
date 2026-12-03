@@ -108,7 +108,7 @@ const EnglishACFPDF = ({
                         </View>
                         <View style={{...styles.section,paddingBottom:20}}>
                             <Text style={{width:100}}>From: </Text>
-                            <Text>{process.env.NEXT_PUBLIC_HR_SIGNATORY}</Text>
+                            <Text>{process.env.NEXT_PUBLIC_HR_ADMIN_SIGNATORY}</Text>
                         </View>
                         <View style={{...styles.section,paddingBottom:15}}>
                             <Text style={{width:100}}>RE:</Text>
@@ -156,12 +156,12 @@ const EnglishACFPDF = ({
                         <View style={{ flexDirection: 'row', paddingBottom: 5,textAlign:'center' }}>
                             <Text style={{ flex: 1,borderBottom:1,marginHorizontal:15 }}>{process.env.NEXT_PUBLIC_PRESIDENT_SIGNATORY}</Text>
                             {/* <Text style={{ flex: 1,borderBottom:1,marginHorizontal:15  }}>{data.approved_by?.formal_full_name}</Text> */}
-                            <Text style={{ flex: 1,borderBottom:1,marginHorizontal:15 }}>{process.env.NEXT_PUBLIC_HR_SIGNATORY}</Text>
+                            <Text style={{ flex: 1,borderBottom:1,marginHorizontal:15 }}>{process.env.NEXT_PUBLIC_HR_ADMIN_SIGNATORY}</Text>
                         </View>
                         <View style={{ flexDirection: 'row', paddingBottom: 3,textAlign:'center'}}>
                             <Text style={{ flex: 1 }}>{process.env.NEXT_PUBLIC_PRESIDENT_SIGNATORY_POSITION}</Text>
                             {/* <Text style={{ flex: 1 }}>{data.approved_by?.current_position?.description}</Text> */}
-                            <Text style={{ flex: 1 }}>{process.env.NEXT_PUBLIC_SECONDARY_HR_SIGNATORY_POSITION}</Text>
+                            <Text style={{ flex: 1 }}>{process.env.NEXT_PUBLIC_HR_ADMIN_POSITION}</Text>
                         </View>
                     </View>
                      <View style={{...styles.section,paddingBottom:40,marginBottom:15}}>

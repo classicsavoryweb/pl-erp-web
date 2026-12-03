@@ -228,7 +228,7 @@ const FirstContract = ({ data }: CoeInterface) => {
                             textAlign: "center"
                         }}
                     >
-                        {process.env.NEXT_PUBLIC_HR_SIGNATORY?.toUpperCase()} 
+                        {process.env.NEXT_PUBLIC_HR_ADMIN_SIGNATORY?.toUpperCase()} 
                     </Text>
                      <Text
                         style={{
@@ -646,7 +646,7 @@ const FirstContract = ({ data }: CoeInterface) => {
                             textAlign: "center"
                         }}
                     >
-                        {process.env.NEXT_PUBLIC_HR_SIGNATORY?.toUpperCase()} 
+                        {process.env.NEXT_PUBLIC_HR_ADMIN_SIGNATORY?.toUpperCase()} 
                     </Text>
                      <Text
                         style={{
@@ -908,7 +908,7 @@ const FirstContract = ({ data }: CoeInterface) => {
                             textAlign: "center"
                         }}
                     >
-                        {process.env.NEXT_PUBLIC_HR_SIGNATORY_POSITION_NAME?.toUpperCase()} 
+                        {process.env.NEXT_PUBLIC_MANAGER_ADMIN_SIGNATORY?.toUpperCase()} 
                     </Text>
                      <Text
                         style={{
@@ -919,7 +919,7 @@ const FirstContract = ({ data }: CoeInterface) => {
                             textAlign: "center"
                         }}
                     >
-                        {process.env.NEXT_PUBLIC_HR_SIGNATORY?.toUpperCase()} 
+                        {process.env.NEXT_PUBLIC_HR_ADMIN_SIGNATORY?.toUpperCase()} 
                     </Text>
                 </View>
 
@@ -937,7 +937,7 @@ const FirstContract = ({ data }: CoeInterface) => {
                             textAlign: "center"
                         }}
                     >
-                        {process.env.NEXT_PUBLIC_HR_SIGNATORY_POSITION}
+                        {process.env.NEXT_PUBLIC_MANAGER_ADMIN_POSITION}
                     </Text>
                     <Text
                         style={{
@@ -946,7 +946,7 @@ const FirstContract = ({ data }: CoeInterface) => {
                             textAlign: "center"
                         }}
                     >
-                        {process.env.NEXT_PUBLIC_SECONDARY_HR_SIGNATORY_POSITION}
+                        {process.env.NEXT_PUBLIC_HR_ADMIN_POSITION}
                     </Text>
                 </View>
                 <View
