@@ -56,7 +56,7 @@ const ActionDropDown = ({
     }, []);
 
     return (
-        <div ref={dropdownRef} className={`${containerClassName ?? "w-[115px]"} shrink-0`}>
+        <div ref={dropdownRef} className={`${containerClassName ?? "w-[115px]"} relative shrink-0`}>
             <button
                 type="button"
                 className={`
