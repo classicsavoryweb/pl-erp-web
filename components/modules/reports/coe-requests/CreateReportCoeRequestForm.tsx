@@ -24,6 +24,8 @@ const CreateReportCoeRequestForm = ({
 }: FormModalInterface) => {
     const [employeeStatus, setStatus] = useState<string>("");
     const [employmentStatus, setEmployment] = useState<string>("");
+    const [employeeStatusId, setEmployeeStatusId] = useState<number | null>(null);
+    const isStatustwo = employeeStatusId === 2;
     const createFormHandler = useFormik({
         initialValues: {
             coe_reason: "",
@@ -104,12 +106,35 @@ const CreateReportCoeRequestForm = ({
                     required
                     onChange={(e) => {
                         const employeeDetails = e.target.value;
+
+                        const statusId = Number(employeeDetails.employee_status_id);
+
                         setStatus(employeeDetails.status);
                         setEmployment(employeeDetails.employee_status.description);
+                        setEmployeeStatusId(statusId);
+
                         createFormHandler.setFieldValue("employee", employeeDetails);
-                        createFormHandler.setFieldValue("coe_format", employeeDetails.status === "active" ? "With Compensation" : "Normal Format");
+                        createFormHandler.setFieldValue(
+                            "coe_format",
+                            statusId === 1 ||
+                            employeeDetails.employee_status?.description === "Probationary"
+                                ? "Normal Format"
+                                : employeeDetails.status === "active"
+                                    ? "With Compensation"
+                                    : "Normal Format"
+                        );
+                        createFormHandler.setFieldValue(
+                            "coe_format",
+                            statusId === 1 ? "Normal Format" :
+                            employeeDetails.status === "active" ? "Normal Format" : "With Compensation"
+                        );
+
                         createFormHandler.setFieldValue("employee_number", employeeDetails.employee_number);
-                        createFormHandler.setFieldValue("coe_reason", "whatever legal purpose it may serve");
+
+                        createFormHandler.setFieldValue(
+                            "coe_reason",
+                            "whatever legal purpose it may serve"
+                        );
                     }}
                     value={createFormHandler.values.employee}
                     error={createFormHandler.errors.employee_number}
@@ -150,7 +175,7 @@ const CreateReportCoeRequestForm = ({
                         },
                         
                     ]}
-                    disabled={employeeStatus === "inactive"}
+                    disabled={employeeStatus === "inactive" || isStatustwo}
                 />
                 <Dropdown
                     label="Include Salary"
@@ -170,7 +195,7 @@ const CreateReportCoeRequestForm = ({
                             value: "No",
                         },
                     ]}
-                    disabled={employeeStatus === "inactive"}
+                    disabled={employeeStatus === "inactive" }
                 />
                 <CoeReasonDropDown
                     label="COE Reason"
