@@ -271,8 +271,7 @@ const CoePDF = ({
                             <View style={styles.section}>
                                 <Text hyphenationCallback={(word: string) => [word]}>
                            
-                                    Should you need to verify any information or do background checking, please email us at
-                                    {process.env.NEXT_PUBLIC_HR_EMAIL}.
+                                    Should you need to verify any information or do background checking, please email us at {process.env.NEXT_PUBLIC_HR_EMAIL}.
                                 </Text>
                             </View>
                         }
@@ -471,8 +470,7 @@ const CoePDF = ({
                             <View style={styles.section}>
                                 <Text hyphenationCallback={(word: string) => [word]}>
                                     
-                                    Should you need to verify any information or do background checking, please email us at
-                                    {process.env.NEXT_PUBLIC_HR_EMAIL}.
+                                    Should you need to verify any information or do background checking, please email us at {process.env.NEXT_PUBLIC_HR_EMAIL}.
                                 </Text>
                             </View>
                         }
@@ -622,7 +620,7 @@ const CoePDF = ({
                      <View style={styles.sectiontwo}>
                             <View style={{ flexDirection: 'row', marginBottom: 5 }}>
                                 <Text style={{ width: 180 }}>{INDENT}Monthly Salary{"   "}</Text>
-                                <Text > P{Number(data.current_salary).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})} /mo</Text>
+                                <Text > P{Number(data.current_salary).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})}</Text>
                             </View>
                     </View> 
                     <View style={styles.sectiontwo}>
@@ -696,8 +694,7 @@ const CoePDF = ({
                             <View style={styles.section}>
                                 <Text hyphenationCallback={(word: string) => [word]}>
                                     {INDENT}
-                                    Should you need to verify any information or do background checking, please email us at
-                                    {process.env.NEXT_PUBLIC_HR_EMAIL}.
+                                    Should you need to verify any information or do background checking, please email us at {process.env.NEXT_PUBLIC_HR_EMAIL}.
                                 </Text>
                             </View>
                         }
@@ -713,7 +710,7 @@ const CoePDF = ({
                 }
 
                 <View style={styles.section}>
-                    <Text>Given this {moment().format('Do [day of] MMMM YYYY')}</Text>
+                    <Text>Given this {moment().format('Do [day of] MMMM YYYY')}.</Text>
                 </View>
                 <View style={{...styles.signature, marginTop:40}}>
                     <Text style={{...styles.bold, fontWeight:'Bold'}}>{process.env.NEXT_PUBLIC_HR_ADMIN_SIGNATORY}</Text>
