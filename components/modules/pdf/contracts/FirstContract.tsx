@@ -44,7 +44,32 @@ const styles = StyleSheet.create({
         width: "100%",  
         flexDirection: "row",
         gap: 5
-    }
+    },
+    childrenTable: {
+        width: 475,
+        borderWidth: 1,
+        borderColor: "#000",
+    },
+     tablePersonalData: {
+        paddingBottom: 3,
+        paddingTop: 5,
+        width: "100%",
+        alignItems: "center",
+    },
+    childrenRow: {
+        flexDirection: "row",
+        minHeight: 25,
+        borderBottomWidth: 1,
+        borderColor: "#000",
+    },
+    childrenName: {
+        alignItems: "center",
+        flex: 1,
+        padding: 5,
+        borderRightWidth: 1,
+        borderColor: "#000",
+        fontSize:7
+    },
 });
 
 const INDENT = '\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0';
@@ -686,6 +711,269 @@ const FirstContract = ({ data }: CoeInterface) => {
                     </Text>
                 </View>
             </Page>
+            {data.bdo_branches?.length > 0 && (
+             <Page
+                size={[612, 700]}
+                style={{
+                    ...styles.page,
+                    lineHeight: 1.15,
+                }}
+            >
+                <View
+                    style={{...styles.sectionCenter,paddingLeft:0 , marginLeft:-42}}
+                >   
+                   <View
+                        style={{
+                            flexDirection: "row",
+                            paddingTop: 20,
+                            alignItems: "flex-start",
+                        }}
+                    >
+                        <Image
+                            style={styles.image}
+                            src="/images/photoline_header.png"
+                        />
+                        <View
+                            style={{
+                                flexDirection: "row",
+                                marginLeft: 8,
+                                height: 55,
+                            }}
+                        >
+                            <View
+                                style={{
+                                    width: 1,
+                                    backgroundColor: "#28669D",
+                                    marginRight: 8,
+                                }}
+                            />
+
+                            <View>
+                                <Text
+                                    style={{
+                                        fontSize: 10,
+                                        fontWeight: "bold",
+                                        color: "#28669D",
+                                    }}
+                                >
+                                    {process.env.NEXT_PUBLIC_COMPANY}
+                                </Text>
+
+                                <Text style={{ fontSize: 9, color: "#28669D" }}>
+                                    {process.env.NEXT_PUBLIC_COMPANY_ADDRESS}
+                                </Text>
+                                <Text style={{ fontSize: 9, color: "#28669D" }}>
+                                    {process.env.NEXT_PUBLIC_COMPANY_STREET}
+                                </Text>
+                                <Text style={{ fontSize: 8, color: "#28669D" }}>
+                                    {process.env.NEXT_PUBLIC_COMPANY_CITY}
+                                </Text>
+                                <Text style={{ fontSize: 8, color: "#28669D" }}>
+                                    {process.env.NEXT_PUBLIC_COMPANY_CITY1}
+                                </Text> 
+                            </View>
+                        </View>
+                    </View>
+                </View>
+                 <View
+                    style={styles.sectionCenter}
+                >  
+                    <Text  style={{...styles.bold,paddingTop:10,}}>
+                        ENDORSEMENT LETTER
+                    </Text>
+                    <Text  style={{...styles.bold,paddingTop:7,}}>
+                        OPENING OF PAYROLL ACCOUNTS FOR EMPLOYEES OF 
+                    </Text>
+                     <Text  style={styles.bold}>
+                        PHOTOLINE ENTERPRISES CORPORATION
+                    </Text>
+                </View>
+                 <View
+                    style={styles.section}
+                >
+                    <Text
+                        style={{
+                            paddingBottom: 5
+                        }}
+                        
+                    >{moment().format('MMMM DD, YYYY')}</Text>
+                </View>
+                <View
+                    style={styles.section}
+                >
+                    <Text>{data.branch ?? ""}</Text>
+                </View>
+                 <View
+                    style={styles.section}
+                >
+                    <Text>{data.branch_address ?? ""}</Text>
+                </View>
+                <View
+                    style={styles.section}
+                >
+                    <Text
+                        style={{
+                            paddingBottom: 5
+                        }}
+                        
+                    >Dear Branch Manager,</Text>
+                </View>
+                <View
+                    style={styles.section}
+                >
+                    <Text>Pleas be advised that {process.env.NEXT_PUBLIC_COMPANY} has an existing payroll arrangement with {data.bdo_branches?.[0]?.branch_name ?? ""}</Text>
+                </View>
+                 <View
+                    style={styles.section}
+                >
+                    <Text
+                        style={{
+                            paddingBottom: 5
+                        }}
+                        
+                    >In view thereof, kindly assist the bearer of this letter as an employee of {process.env.NEXT_PUBLIC_COMPANY} who shall open a payroll account with your branch.</Text>
+                </View>
+                <View style={{...styles.tablePersonalData,paddingBottom:10}}>
+                    <View style={styles.childrenTable}>
+                        <View style={{...styles.childrenRow,fontSize:8}}>
+                            <View style={{...styles.childrenName}}>
+                                <Text>Employee Name</Text>
+                            </View>
+                            <View style={{...styles.childrenName}}>
+                                <Text>Employee ID</Text>
+                            </View>
+                            <View style={{...styles.childrenName}}>
+                                <Text>Photoline Branch</Text>
+                            </View>
+                        </View>
+
+                        <View style={styles.childrenRow}>
+                            <View style={{...styles.childrenName}}>
+                                <Text> {data.employee.full_name ?? ""}</Text>
+                            </View>
+                            <View style={{...styles.childrenName}}>
+                                <Text>{data.employee.employee_number ?? ""}</Text>
+                            </View>
+                            <View style={styles.childrenName}>
+                                <Text>{data.branch ?? ""}</Text>
+                            </View>
+                        </View>
+                    </View>
+                </View>
+                 <View
+                    style={styles.section}
+                >
+                    <Text
+                        style={{
+                            paddingBottom: 5
+                        }}
+                        
+                    >{process.env.NEXT_PUBLIC_COMPANY} employee should represent the following along with this Endorsement Letter.</Text>
+                </View>
+                 <View
+                    style={styles.section}
+                >
+                    <Text
+                        style={{
+                            paddingBottom: 5
+                        }}
+                        
+                    >1.{process.env.NEXT_PUBLIC_COMPANY} Company ID plus another valid ID (Follow existing policy)</Text>
+                </View>
+                <View
+                    style={styles.section}
+                >
+                    <Text
+                        style={{
+                            paddingBottom: 5
+                        }}
+                        
+                    >Kindly ensure that the above-mentioned account opening requirement is submitted. For any inquiries/clarifications, you may call Branch Head/Marketing Officer of {data.bdo_branches?.[0]?.branch_name ?? ""} branch at tel no {data.bdo_branches?.[0]?.contact ?? ""}</Text>
+                </View>
+                <View
+                    style={{
+                        marginTop:15,
+                        paddingTop:30,  
+                        display: "flex",
+                        justifyContent: "space-between",
+                        flexDirection: "row"
+                    }}
+                >
+                    <Text
+                        style={{
+                            ...styles.bold,
+                            width: 200,
+                            borderBottom: 1,
+                            paddingBottom: 1,
+                            textAlign: "center"
+                        }}
+                    >
+                        {process.env.NEXT_PUBLIC_HR_SIGNATORY_POSITION_NAME?.toUpperCase()} 
+                    </Text>
+                     <Text
+                        style={{
+                            ...styles.bold,
+                            width: 200,
+                            borderBottom: 1,
+                            paddingBottom: 1,
+                            textAlign: "center"
+                        }}
+                    >
+                        {process.env.NEXT_PUBLIC_HR_SIGNATORY?.toUpperCase()} 
+                    </Text>
+                </View>
+
+                <View
+                    style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        flexDirection: "row"
+                    }}
+                >
+                    <Text
+                        style={{
+                            ...styles.bold,
+                            width: 200,
+                            textAlign: "center"
+                        }}
+                    >
+                        {process.env.NEXT_PUBLIC_HR_SIGNATORY_POSITION}
+                    </Text>
+                    <Text
+                        style={{
+                            ...styles.bold,
+                            width: 200,
+                            textAlign: "center"
+                        }}
+                    >
+                        {process.env.NEXT_PUBLIC_SECONDARY_HR_SIGNATORY_POSITION}
+                    </Text>
+                </View>
+                <View
+                    style={{
+                        position: "absolute",
+                        bottom: 15,
+                        left: -72,
+                        
+                        width:750,
+                        height: 20,
+                        backgroundColor: "#0066FF",
+                        flexDirection: "row",
+                        alignItems: "center",
+                        justifyContent: "space-around",
+                        paddingHorizontal: 30,
+                    }}
+                >
+                    <Text style={{ color: "#FFFFFF", fontSize: 11 , lineHeight: 1,}}>
+                        Telephone: {process.env.NEXT_PUBLIC_COMPANY_CONTACT} / {process.env.NEXT_PUBLIC_SECOND_COMPANY_CONTACT}
+                    </Text>
+
+                    <Text style={{ color: "#FFFFFF", fontSize: 11, lineHeight: 1, }}>
+                        Email Address: {process.env.NEXT_PUBLIC_HR_EMAIL}
+                    </Text>
+                </View>
+            </Page>
+            )}
         </Document>
     </PDFViewer>
     )

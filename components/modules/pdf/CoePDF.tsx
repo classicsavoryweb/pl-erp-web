@@ -185,7 +185,7 @@ const CoePDF = ({
                             <View style={styles.section}>
                                 <Text style={styles.paragraph} hyphenationCallback={(word: string) => [word]}>
                                     {INDENT}
-                                    This is to certify that <Text style={styles.bold}>{data.gender === "Male" ? "Mr." : "Ms."} {data.first_name + " " + data.middle_initial + data.last_name}</Text> was formerly employed <Text style={styles.bold}>{process.env.NEXT_PUBLIC_COMPANY} </Text> 
+                                    This is to certify that <Text style={styles.bold}>{data.gender === "Male" ? "Mr." : "Ms."} {data.first_name + " " + data.middle_initial + data.last_name}</Text> was currently employed <Text style={styles.bold}>{process.env.NEXT_PUBLIC_COMPANY} </Text> 
                                     holding the position of:
                                 </Text>
                             </View> 
