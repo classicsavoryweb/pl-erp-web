@@ -575,7 +575,7 @@ const CoePDF = ({
                     </View>
                 </View>
                 <View style={styles.section}>
-                    <Text style={styles.withCompenTitle}>CERTIFICATE OF EMPLOYMENT{data.employee_status !== "inactive" ? " AND COMPENSATION" : "" }</Text>
+                    <Text style={styles.withCompenTitle}>CERTIFICATE OF EMPLOYMENT AND COMPENSATION</Text>
                 </View>
 
                 { data.employee_status === "active" && <>
