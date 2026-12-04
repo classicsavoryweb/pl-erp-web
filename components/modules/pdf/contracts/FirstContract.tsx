@@ -13,7 +13,7 @@ const styles = StyleSheet.create({
         paddingLeft: 72,
         paddingRight: 72,
         fontSize: 11,
-        // textAlign: 'justify'
+        textAlign: 'justify'
     },
     bold: {
         fontWeight: "bold"
