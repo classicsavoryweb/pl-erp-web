@@ -163,7 +163,7 @@ const CreateReportCoeRequestForm = ({
                     onChange={(e) => {
                         createFormHandler.setFieldValue("coe_format", e.target.value);
                         if (e.target.value == "With Compensation") {
-                            createFormHandler.setFieldValue("include_salary", "No");
+                            createFormHandler.setFieldValue("include_salary", "Yes");
                         }
                     }}
                     error={createFormHandler.errors.coe_format}

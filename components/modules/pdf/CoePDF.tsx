@@ -605,7 +605,6 @@ const CoePDF = ({
                     { data.include_salary === "Yes" &&
                         <View style={styles.section}>
                             <Text hyphenationCallback={(word: string) => [word]}>
-                               
                                 {data.gender === "Male" ? "Mr." : "Ms."} {data.last_name} is receiving a monthly basic salary amounting to {data.salary} exclusive of performance incentive.
                             </Text>
                         </View>
@@ -624,7 +623,7 @@ const CoePDF = ({
                     </View>  */}
                     <View style={styles.sectiontwo}>
                         <Text hyphenationCallback={(word: string) => [word]}>
-                            Furthermore, {data.gender === "Male" ? "he" : "she"} received the following additional renumeration and benefits, apart from {data.gender === "Male" ? "his" : "her"} monthly salary, during the twelve-month period.
+                            Furthermore, {data.gender === "Male" ? "he" : "she"} received the following additional remuneration and benefits, apart from {data.gender === "Male" ? "his" : "her"} monthly salary, during the twelve-month period.
                         </Text>
                     </View>
                    <View style={styles.sectiontwo}>
