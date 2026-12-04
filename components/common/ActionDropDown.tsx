@@ -2,7 +2,8 @@
 
 import { AuthContext } from '@/context/AuthProvider';
 import ExpandMoreOutlinedIcon from '@mui/icons-material/ExpandMoreOutlined';
-import { useEffect, useRef, useState, useContext } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, useContext } from 'react';
+import { createPortal } from 'react-dom';
 
 type ActionType = {
     label: string;
@@ -19,6 +20,9 @@ interface DropdownInterface {
     containerClassName?: string;
 };
 
+const MENU_WIDTH = 115;
+const VIEWPORT_GAP = 8;
+
 const ActionDropDown = ({
     actions,
     data,
@@ -28,7 +32,9 @@ const ActionDropDown = ({
 }: DropdownInterface) => {
 
     const [toggle, setToggle] = useState<boolean>(false);
+    const [pos, setPos] = useState<{ top: number; left: number } | null>(null);
     const dropdownRef = useRef<HTMLDivElement>(null);
+    const menuRef = useRef<HTMLDivElement>(null);
     const { permissions } = useContext(AuthContext);
     const availableActions = actions.filter((action) => {
         if (!action.permission) return true;
@@ -38,22 +44,56 @@ const ActionDropDown = ({
     const isDirect = direct === true;
     const isDisabled = isDirect && (!primaryAction || primaryAction.disabled);
 
+    // Place the menu under the button, right-aligned to it.
+    // Flip above if there isn't room below; keep it inside the viewport.
+    const updatePosition = useCallback(() => {
+        const anchor = dropdownRef.current;
+        if (!anchor) return;
+        const rect = anchor.getBoundingClientRect();
+        const menuHeight = menuRef.current?.offsetHeight ?? 0;
+
+        const openUp = window.innerHeight - rect.bottom < menuHeight && rect.top > menuHeight;
+        const top = openUp ? rect.top - menuHeight : rect.bottom;
+
+        let left = rect.right - MENU_WIDTH;
+        left = Math.max(VIEWPORT_GAP, Math.min(left, window.innerWidth - MENU_WIDTH - VIEWPORT_GAP));
+
+        setPos({ top, left });
+    }, []);
+
+    // Measure once the menu is in the DOM, before the browser paints
+    useLayoutEffect(() => {
+        if (toggle) updatePosition();
+        else setPos(null);
+    }, [toggle, updatePosition]);
+
+    // Close on outside click — the menu lives in a portal, so check both refs
     useEffect(() => {
         const handleClickOutside = (event: MouseEvent) => {
-            if (
-                dropdownRef.current &&
-                !dropdownRef.current.contains(event.target as Node)
-            ) {
-                setToggle(false);
-            }
+            const target = event.target as Node;
+            if (dropdownRef.current?.contains(target)) return;
+            if (menuRef.current?.contains(target)) return;
+            setToggle(false);
         };
 
         document.addEventListener("mousedown", handleClickOutside);
-
-        return () => {
-            document.removeEventListener("mousedown", handleClickOutside);
-        };
+        return () => document.removeEventListener("mousedown", handleClickOutside);
     }, []);
+
+    // Follow the button when the page or the table wrapper scrolls/resizes; close on Escape
+    useEffect(() => {
+        if (!toggle) return;
+        const handleKey = (e: KeyboardEvent) => { if (e.key === "Escape") setToggle(false); };
+
+        window.addEventListener("scroll", updatePosition, true); // capture: catches inner scroll containers
+        window.addEventListener("resize", updatePosition);
+        document.addEventListener("keydown", handleKey);
+        return () => {
+            window.removeEventListener("scroll", updatePosition, true);
+            window.removeEventListener("resize", updatePosition);
+            document.removeEventListener("keydown", handleKey);
+        };
+    }, [toggle, updatePosition]);
 
     return (
         <div ref={dropdownRef} className={`${containerClassName ?? "w-[115px]"} relative shrink-0`}>
@@ -72,6 +112,8 @@ const ActionDropDown = ({
                     setToggle(prev => !prev);
                 }}
                 disabled={isDisabled}
+                aria-haspopup={!isDirect ? "menu" : undefined}
+                aria-expanded={!isDirect ? toggle : undefined}
             >
                 {label}
                 {!isDirect &&
@@ -81,10 +123,19 @@ const ActionDropDown = ({
                     />
                 }
             </button>
-            
-            { (!isDirect && toggle) &&
+
+            {(!isDirect && toggle && typeof document !== "undefined") && createPortal(
                 <div
-                    className="absolute flex flex-col items-start w-[115px] z-50 bg-gray-200 shadow-lg"
+                    ref={menuRef}
+                    role="menu"
+                    style={{
+                        position: "fixed",
+                        top: pos?.top ?? 0,
+                        left: pos?.left ?? 0,
+                        width: MENU_WIDTH,
+                        visibility: pos ? "visible" : "hidden",
+                    }}
+                    className="flex flex-col items-start z-50 bg-gray-200 shadow-lg"
                 >
                     {availableActions.map((action, idx) => {
                         const actionDisabled = action.disabled === true;
@@ -92,6 +143,8 @@ const ActionDropDown = ({
                         return (
                             <button
                                 key={idx}
+                                type="button"
+                                role="menuitem"
                                 disabled={actionDisabled}
                                 onClick={() => {
                                     if (actionDisabled) return;
@@ -108,8 +161,9 @@ const ActionDropDown = ({
                             </button>
                         );
                     })}
-                </div>
-            }
+                </div>,
+                document.body
+            )}
         </div>
     );
 };

@@ -90,8 +90,7 @@ const EmployeeTableCard = () => {
         {
             columnHead: "Position",
             path: "current_position.description",
-            columnType: COLUMNTYPES.function,
-            function: (data: any) => getPositionLabel(data),
+            columnType: COLUMNTYPES.string,
             sort: true
         },
         {
