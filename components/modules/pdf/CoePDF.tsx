@@ -575,7 +575,7 @@ const CoePDF = ({
                     </View>
                 </View>
                 <View style={styles.section}>
-                    <Text style={styles.withCompenTitle}>CERTIFICATE OF EMPLOYMENT AND COMPENSATION</Text>
+                    <Text style={styles.withCompenTitle}>CERTIFICATE OF EMPLOYMENT{data.employee_status !== "inactive" ? " AND COMPENSATION" : "" }</Text>
                 </View>
 
                 { data.employee_status === "active" && <>
@@ -609,18 +609,6 @@ const CoePDF = ({
                             </Text>
                         </View>
                     }
-                    <View style={styles.sectiontwo}>
-                        <Text hyphenationCallback={(word: string) => [word]}>
-                    
-                            {data.gender === "Male" ? "His" : "Her"} present compensation are as follows:
-                        </Text>
-                    </View>
-                     {/* <View style={styles.sectiontwo}>
-                            <View style={{ flexDirection: 'row', marginBottom: 5 }}>
-                                <Text style={{ width: 180 }}>{INDENT}Monthly Salary{"   "}</Text>
-                                <Text > P{Number(data.current_salary).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})}</Text>
-                            </View>
-                    </View>  */}
                     <View style={styles.sectiontwo}>
                         <Text hyphenationCallback={(word: string) => [word]}>
                             Furthermore, {data.gender === "Male" ? "he" : "she"} received the following additional remuneration and benefits, apart from {data.gender === "Male" ? "his" : "her"} monthly salary, during the twelve-month period.
