@@ -796,6 +796,16 @@ const FirstContract = ({ data }: CoeInterface) => {
                     <Text   
                     >{moment().format('MMMM DD, YYYY')}</Text>
                 </View>
+                 <View
+                    style={{...styles.section,paddingBottom:3}}
+                >
+                    <Text>{data.bdo_branches?.[0]?.address_name ?? ""}</Text>
+                </View>
+                <View
+                    style={{...styles.section,paddingBottom:3}}
+                >
+                    <Text>{data.bdo_branches?.[0]?.position ?? ""}</Text>
+                </View>
                 <View
                     style={{...styles.section,paddingBottom:3}}
                 >
