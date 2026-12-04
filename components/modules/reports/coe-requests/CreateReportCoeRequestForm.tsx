@@ -158,6 +158,9 @@ const CreateReportCoeRequestForm = ({
                     required
                     onChange={(e) => {
                         createFormHandler.setFieldValue("coe_format", e.target.value);
+                        if (e.target.value == "With Compensation") {
+                            createFormHandler.setFieldValue("include_salary", "No");
+                        }
                     }}
                     error={createFormHandler.errors.coe_format}
                     options={[
@@ -179,6 +182,7 @@ const CreateReportCoeRequestForm = ({
                     name="include_salary"
                     value={createFormHandler.values.include_salary}
                     required
+                    disabled={createFormHandler.values.coe_format == "With Compensation" || employeeStatus === "inactive"}
                     onChange={createFormHandler.handleChange}
                     error={createFormHandler.errors.include_salary}
                     options={[
@@ -191,7 +195,6 @@ const CreateReportCoeRequestForm = ({
                             value: "No",
                         },
                     ]}
-                    disabled={employeeStatus === "inactive" }
                 />
                 <CoeReasonDropDown
                     label="COE Reason"

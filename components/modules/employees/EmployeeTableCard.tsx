@@ -140,11 +140,6 @@ const EmployeeTableCard = () => {
             checked: true,
         },
         {
-            label: "Employee Number 2",
-            value: "employee_number_2",
-            checked: true,
-        },
-        {
             label: "Biometric ID",
             value: "biometric_number",
         },
@@ -173,10 +168,6 @@ const EmployeeTableCard = () => {
             label: "Area Head Gender",
             value: "current_branch.group_head.gender",
         },
-        // {
-        //     label: "Home Branch",
-        //     value: "home_branch.name",
-        // },
         {
             label: "Date Hired",
             value: "date_hired",
@@ -259,24 +250,8 @@ const EmployeeTableCard = () => {
             value: "pagibig",
         },
         {
-            label: "Tax Type",
-            value: "tax_type",
-        },
-        {
             label: "Proper Format Full Name",
             value: "proper_full_name",
-        },
-        {
-            label: "Schedule Type",
-            value: "schedule.schedule_type.name",
-        },
-        {
-            label: "Incentive Leave",
-            value: "schedule.incentive_leave",
-        },
-        {
-            label: "Flexible Schedule",
-            value: "schedule.flexible_schedule",
         },
         {
             label: "Age",
