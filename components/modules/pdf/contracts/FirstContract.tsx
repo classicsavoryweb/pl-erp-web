@@ -902,9 +902,8 @@ const FirstContract = ({ data }: CoeInterface) => {
                         style={{
                             ...styles.bold,
                             width: 200,
-                            borderBottom: 1,
                             paddingBottom: 1,
-                            textAlign: "center"
+                            textAlign: "left"
                         }}
                     >
                         {process.env.NEXT_PUBLIC_MANAGER_ADMIN_SIGNATORY?.toUpperCase()} 
@@ -913,9 +912,8 @@ const FirstContract = ({ data }: CoeInterface) => {
                         style={{
                             ...styles.bold,
                             width: 200,
-                            borderBottom: 1,
                             paddingBottom: 1,
-                            textAlign: "center"
+                            textAlign: "left"
                         }}
                     >
                         {process.env.NEXT_PUBLIC_HR_ADMIN_SIGNATORY?.toUpperCase()} 
@@ -931,18 +929,16 @@ const FirstContract = ({ data }: CoeInterface) => {
                 >
                     <Text
                         style={{
-                            ...styles.bold,
                             width: 200,
-                            textAlign: "center"
+                            textAlign: "left"
                         }}
                     >
                         {process.env.NEXT_PUBLIC_MANAGER_ADMIN_POSITION}
                     </Text>
                     <Text
                         style={{
-                            ...styles.bold,
                             width: 200,
-                            textAlign: "center"
+                            textAlign: "left"
                         }}
                     >
                         {process.env.NEXT_PUBLIC_HR_ADMIN_POSITION}
