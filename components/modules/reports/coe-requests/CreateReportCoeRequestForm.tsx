@@ -117,16 +117,12 @@ const CreateReportCoeRequestForm = ({
                         createFormHandler.setFieldValue(
                             "coe_format",
                             statusId === 1 ||
+                            employeeDetails.status === "inactive" ||
                             employeeDetails.employee_status?.description === "Probationary"
                                 ? "Normal Format"
                                 : employeeDetails.status === "active"
                                     ? "With Compensation"
                                     : "Normal Format"
-                        );
-                        createFormHandler.setFieldValue(
-                            "coe_format",
-                            statusId === 1 ? "Normal Format" :
-                            employeeDetails.status === "active" ? "Normal Format" : "With Compensation"
                         );
 
                         createFormHandler.setFieldValue("employee_number", employeeDetails.employee_number);
