@@ -13,7 +13,7 @@ const styles = StyleSheet.create({
         paddingLeft: 72,
         paddingRight: 72,
         fontSize: 11,
-        textAlign: 'justify'
+        // textAlign: 'justify'
     },
     bold: {
         fontWeight: "bold"
@@ -85,8 +85,10 @@ const FirstContract = ({ data }: CoeInterface) => {
                 size={[612, 700]}
                 style={{
                     ...styles.page,
-                    lineHeight: 1.15,
+                    lineHeight: 1.15
+                    
                 }}
+                
             >
                 <View
                     style={{...styles.sectionCenter,paddingLeft:0 , marginLeft:-42}}
@@ -164,27 +166,27 @@ const FirstContract = ({ data }: CoeInterface) => {
                 <View style={styles.section}>
                     <View style={styles.itemFlex}>
                         <Text>1</Text>
-                        <Text>Ako ay maglilingkod sa Photoline Enterprises Corporation <Text style={styles.boldedLinedText}>{data.branch}</Text> Branch bilang isang probationary employee mula <Text style={styles.boldedLinedText}>                       </Text> hanggang <Text style={styles.boldedLinedText}>                       </Text> o sa loob ng <Text style={styles.boldedLinedText}>                       </Text>.  Ang mga pamantayan ng kumpanya na dapat kong ipasa upang maging regular na empleyado ay ipinagbigay-alam sa akin sa araw na ako ay naging probationary na empleyado. Naiintindihan ko na  maaari akong matanggal ng mas maaga pa sa ating kasunduan sa kadahilanang  hindi naging maganda ang aking performance sa trabaho labag sa mga pamantayan na ipinagbigay-alam sa akin ng kumpanya o ang hindi pagsunod sa alituntunin ng kumpanya.</Text>
+                        <Text hyphenationCallback={(word) => [word]}>Ako ay maglilingkod sa Photoline Enterprises Corporation <Text style={styles.boldedLinedText}>{data.branch}</Text> Branch bilang isang probationary employee mula <Text style={styles.boldedLinedText}>                       </Text> hanggang <Text style={styles.boldedLinedText}>                       </Text> o sa loob ng <Text style={styles.boldedLinedText}>                       </Text>.  Ang mga pamantayan ng kumpanya na dapat kong ipasa upang maging regular na empleyado ay ipinagbigay-alam sa akin sa araw na ako ay naging probationary na empleyado. Naiintindihan ko na  maaari akong matanggal ng mas maaga pa sa ating kasunduan sa kadahilanang  hindi naging maganda ang aking performance sa trabaho labag sa mga pamantayan na ipinagbigay-alam sa akin ng kumpanya o ang hindi pagsunod sa alituntunin ng kumpanya.</Text>
                     </View>
                     <View style={styles.itemFlex}>
-                        <Text>2</Text>
-                        <Text>Bilang isang Probationary Employee, ako ay tutupad sa mga alituntunin ng Photoline Enterprises Corporation na ipinaliwanag at ipinagbigay-alam sa akin sa araw na ako ay tinanggap bilang Probationary Employee.</Text>
+                        <Text >2</Text>
+                        <Text hyphenationCallback={(word) => [word]}>Bilang isang Probationary Employee, ako ay tutupad sa mga alituntunin ng Photoline Enterprises Corporation na ipinaliwanag at ipinagbigay-alam sa akin sa araw na ako ay tinanggap bilang Probationary Employee.</Text>
                     </View>
                     <View style={styles.itemFlex}>
                         <Text>3</Text>
-                        <Text>Ano mang impormasyon na aking malalaman o makukuha tungkol sa operasyon ng Photoline Enterprises Corporation at tungkol sa mga empleyado, management at may-ari nito, ay tratratuhin ko bilang kumpidensiyal at ito ay hindi ko ipapaalam sa ibang tao.</Text>
+                        <Text hyphenationCallback={(word) => [word]}>Ano mang impormasyon na aking malalaman o makukuha tungkol sa operasyon ng Photoline Enterprises Corporation at tungkol sa mga empleyado, management at may-ari nito, ay tratratuhin ko bilang kumpidensiyal at ito ay hindi ko ipapaalam sa ibang tao.</Text>
                     </View>
                     <View style={styles.itemFlex}>
                         <Text>4</Text>
-                        <Text>Habang ako ay isang probationary employee ng kumpanya, hindi ako magiging bahagi o lalahok sa anumang serbisyo o negosyo na may parehong kalakaran o interes na tulad ng sa kumpanya.</Text>
+                        <Text hyphenationCallback={(word) => [word]}>Habang ako ay isang probationary employee ng kumpanya, hindi ako magiging bahagi o lalahok sa anumang serbisyo o negosyo na may parehong kalakaran o interes na tulad ng sa kumpanya.</Text>
                     </View>
                     <View style={styles.itemFlex}>
                         <Text>5</Text>
-                        <Text>Bilang isang Probationary Employee, ako ay makakatanggap ng <Text style={styles.boldedLinedText}>P({Number(data.salary_amount * 8).toFixed(2)})</Text> kada araw mula sa kumpanya.</Text>
+                        <Text hyphenationCallback={(word) => [word]}>Bilang isang Probationary Employee, ako ay makakatanggap ng <Text style={styles.boldedLinedText}>P({Number(data.salary_amount * 8).toFixed(2)})</Text> kada araw mula sa kumpanya.</Text>
                     </View>({Number(data.salary_amount).toFixed(2)})
                     <View style={styles.itemFlex}>
                         <Text>6</Text>
-                        <Text>Naiintindihan ko na bilang isang Probationary Employee ay hindi ako matatawag na regular na empleyado ng kumpanya kapag ako ay hindi makapasa sa aking evaluation sa aking mga superiors.</Text>
+                        <Text hyphenationCallback={(word) => [word]}>Naiintindihan ko na bilang isang Probationary Employee ay hindi ako matatawag na regular na empleyado ng kumpanya kapag ako ay hindi makapasa sa aking evaluation sa aking mga superiors.</Text>
                     </View>
                 </View>
                 <View
@@ -375,23 +377,23 @@ const FirstContract = ({ data }: CoeInterface) => {
                 <View style={styles.section}>
                     <View style={styles.itemFlex}>
                         <Text>1</Text>
-                        <Text>Ako ay kusang loob na pumayag na maging Probationary Employee ng Photoline Enterprises Corporation sa loob ng <Text style={styles.boldedLinedText}>                           </Text>.</Text>
+                        <Text hyphenationCallback={(word) => [word]}>Ako ay kusang loob na pumayag na maging Probationary Employee ng Photoline Enterprises Corporation sa loob ng <Text style={styles.boldedLinedText}>                           </Text>.</Text>
                     </View>
                     <View style={styles.itemFlex}>
                         <Text>2</Text>
-                        <Text>Bilang Probationary Employee, ako ay susunod sa mga legal na patakaran at alituntunin ng kumpanya at pipilitin kong ipasa ang mga pamantayan ng kumpanya para maging isang regular na empleyado na ipinagbigay-alam sa akin sa araw na ako ay tinanggap bilang empleyado.</Text>
+                        <Text hyphenationCallback={(word) => [word]}>Bilang Probationary Employee, ako ay susunod sa mga legal na patakaran at alituntunin ng kumpanya at pipilitin kong ipasa ang mga pamantayan ng kumpanya para maging isang regular na empleyado na ipinagbigay-alam sa akin sa araw na ako ay tinanggap bilang empleyado.</Text>
                     </View>
                     <View style={styles.itemFlex}>
                         <Text>3</Text>
-                        <Text>Ako ay kusang loob na pumayag na bawasan ng dalawang (2) beses sa aking suweldo ng tig isang libo at limang daang piso (P 1,500.00), habang ako ay nasa kumpanya upang ipambayad sa anumang bayaran na aking masisira o maiiwan kung ako ay ma terminate sa kumpanya o matapos ang aking kontrata. At kung sakaling wala man akong bayaran sa kumpanya ay makukuha ko ang tatlong libong piso (P 3,000.00), pagkalipas ng tatlong (3) buwan na aking pagkawala sa kumpanya.</Text>
+                        <Text hyphenationCallback={(word) => [word]}>Ako ay kusang loob na pumayag na bawasan ng dalawang (2) beses sa aking suweldo ng tig isang libo at limang daang piso (P 1,500.00), habang ako ay nasa kumpanya upang ipambayad sa anumang bayaran na aking masisira o maiiwan kung ako ay ma terminate sa kumpanya o matapos ang aking kontrata. At kung sakaling wala man akong bayaran sa kumpanya ay makukuha ko ang tatlong libong piso (P 3,000.00), pagkalipas ng tatlong (3) buwan na aking pagkawala sa kumpanya.</Text>
                     </View>
                     <View style={styles.itemFlex}>
                         <Text>4</Text>
-                        <Text>Ang anumang impormasyon na aking malalaman tungkol sa kumpanya, sa mga empleyado, opisyal at may-ari nito, at sa mga proseso na ginagamit nito sa negosyo ay hindi ko ipapaalam sa ibang tao.</Text>
+                        <Text hyphenationCallback={(word) => [word]}>Ang anumang impormasyon na aking malalaman tungkol sa kumpanya, sa mga empleyado, opisyal at may-ari nito, at sa mga proseso na ginagamit nito sa negosyo ay hindi ko ipapaalam sa ibang tao.</Text>
                     </View>
                     <View style={styles.itemFlex}>
                         <Text>5</Text>
-                        <Text>Ang kasundun na ito ay aking nabasa, naintindihan at kusang loob na nilagdaan.</Text>
+                        <Text hyphenationCallback={(word) => [word]}>Ang kasundun na ito ay aking nabasa, naintindihan at kusang loob na nilagdaan.</Text>
                     </View>({Number(data.salary_amount).toFixed(2)})
                 </View>
                 <View
@@ -788,25 +790,21 @@ const FirstContract = ({ data }: CoeInterface) => {
                         PHOTOLINE ENTERPRISES CORPORATION
                     </Text>
                 </View>
-                 <View
-                    style={styles.section}
+                <View
+                    style={{...styles.section,paddingBottom:3}}
                 >
-                    <Text
-                        style={{
-                            paddingBottom: 5
-                        }}
-                        
+                    <Text   
                     >{moment().format('MMMM DD, YYYY')}</Text>
                 </View>
                 <View
-                    style={styles.section}
+                    style={{...styles.section,paddingBottom:3}}
                 >
-                    <Text>{data.branch ?? ""}</Text>
+                    <Text>{data.bdo_branches?.[0]?.branch_name ?? ""}</Text>
                 </View>
                  <View
                     style={styles.section}
                 >
-                    <Text>{data.branch_address ?? ""}</Text>
+                    <Text>{data.bdo_branches?.[0]?.branch_address ?? ""}</Text>
                 </View>
                 <View
                     style={styles.section}
@@ -821,7 +819,7 @@ const FirstContract = ({ data }: CoeInterface) => {
                 <View
                     style={styles.section}
                 >
-                    <Text>Pleas be advised that {process.env.NEXT_PUBLIC_COMPANY} has an existing payroll arrangement with {data.bdo_branches?.[0]?.branch_name ?? ""}</Text>
+                    <Text>Please be advised that {process.env.NEXT_PUBLIC_COMPANY} has an existing payroll arrangement with {data.bdo_branches?.[0]?.branch_name ?? ""}</Text>
                 </View>
                  <View
                     style={styles.section}
@@ -866,7 +864,7 @@ const FirstContract = ({ data }: CoeInterface) => {
                     <Text
                         style={{
                             paddingBottom: 5
-                        }}
+                        }}hyphenationCallback={(word) => [word]}
                         
                     >{process.env.NEXT_PUBLIC_COMPANY} employee should represent the following along with this Endorsement Letter.</Text>
                 </View>
@@ -876,7 +874,7 @@ const FirstContract = ({ data }: CoeInterface) => {
                     <Text
                         style={{
                             paddingBottom: 5
-                        }}
+                        }}hyphenationCallback={(word) => [word]}
                         
                     >1.{process.env.NEXT_PUBLIC_COMPANY} Company ID plus another valid ID (Follow existing policy)</Text>
                 </View>
@@ -886,9 +884,10 @@ const FirstContract = ({ data }: CoeInterface) => {
                     <Text
                         style={{
                             paddingBottom: 5
-                        }}
+                        }}hyphenationCallback={(word) => [word]}
                         
-                    >Kindly ensure that the above-mentioned account opening requirement is submitted. For any inquiries/clarifications, you may call Branch Head/Marketing Officer of {data.bdo_branches?.[0]?.branch_name ?? ""} branch at tel no {data.bdo_branches?.[0]?.contact ?? ""}</Text>
+                    >Kindly ensure that the above-mentioned account opening requirement is submitted. For any inquiries/clarifications, you may call Branch Head/Marketing Officer of {data.bdo_branches?.[0]?.branch_name ?? ""}. {data.bdo_branches?.[0]?.contact && (<Text>Telephone no. {data.bdo_branches[0].contact}</Text>)}
+                    </Text>
                 </View>
                 <View
                     style={{
