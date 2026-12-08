@@ -113,11 +113,11 @@ const EmployeeDetailsCard = () => {
                             label="Regularization Date"
                             value={ employee.regularization_date ? moment(employee.regularization_date).format("MMMM DD, YYYY") : "—" }
                         />
-                        <Textfield
+                        {/* <Textfield
                             disabled
                             label="Employment Type"
                             value={employee.type ?? ""}
-                        />
+                        /> */}
                         <Textfield
                             disabled
                             label="Date Hired"
