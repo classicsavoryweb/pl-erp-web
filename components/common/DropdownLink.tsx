@@ -30,7 +30,7 @@ const DropdownLink = ({
 
     return (
         (route.permission === "" || permissions.includes(route.permission) || hasVisibleSubLink) &&
-        <div className={`relative ${toggle && "bg-red-200/20" } rounded-md overflow-hidden mt-1`}>
+        <div className={`relative ${toggle && "bg-blue-200/20" } rounded-md overflow-hidden mt-1`}>
             <button
                 className={`
                     w-full

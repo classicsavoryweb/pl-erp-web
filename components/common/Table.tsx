@@ -319,7 +319,7 @@ const Table = ({
                     <div className="flex gap-x-1 justify-end items-center">
                         {currentPage > 1 && (
                             <button
-                                className="px-2 text-gray-600  bg-red-200 hover:bg-blue-800 hover:text-slate-50 hover:cursor-pointer"
+                                className="px-2 text-gray-600  bg-blue-200 hover:bg-blue-800 hover:text-slate-50 hover:cursor-pointer"
                                 onClick={() => paginator.onClickSetPageNumber(currentPage - 1)}
                             >
                                 Previous
@@ -337,7 +337,7 @@ const Table = ({
                                     className={`
                                         px-2
                                         
-                                        ${paginator.paginationData.current_page === item ? "bg-blue-800 text-slate-50" : "bg-red-200 text-gray-600 hover:bg-blue-800 hover:text-slate-50 hover:cursor-pointer"}
+                                        ${paginator.paginationData.current_page === item ? "bg-blue-800 text-slate-50" : "bg-blue-200 text-gray-600 hover:bg-blue-800 hover:text-slate-50 hover:cursor-pointer"}
                                     `}
                                     onClick={() => paginator.paginationData.current_page !== item && paginator.onClickSetPageNumber(Number(item))}
                                 >
@@ -348,7 +348,7 @@ const Table = ({
 
                         {currentPage < totalPages && (
                             <button
-                                className="px-2  bg-red-200 hover:bg-blue-800 hover:text-slate-50 hover:cursor-pointer text-gray-600"
+                                className="px-2  bg-blue-200 hover:bg-blue-800 hover:text-slate-50 hover:cursor-pointer text-gray-600"
                                 onClick={() => paginator.onClickSetPageNumber(currentPage + 1)}
                             >
                                 Next
