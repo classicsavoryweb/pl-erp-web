@@ -606,7 +606,7 @@ const FirstContract = ({ data }: CoeInterface) => {
                             paddingBottom: 10
                         }}
                         
-                    >Kung ang Empleyado ay magbitiw o umalis sa trabaho bago ang itinakdang pagtatapos ng kontrata nang walang sapat na dahilan o hindi alinsunod sa Labor Code, siya ay sumasang-ayon na magbayad ng liquidated damages na katumbas ng isang buwang sahod <Text style={styles.boldedLinedText}>P{Number((data.salary_amount * 8) * 26).toLocaleString("en-US",{minimumFractionDigits: 2,maximumFractionDigits: 2,})}</Text> bilang danyos sa Employer.</Text>
+                    >Kung ang Empleyado ay magbitiw o umalis sa trabaho bago ang itinakdang pagtatapos ng kontrata nang walang sapat na dahilan o hindi alinsunod sa Labor Code, siya ay sumasang-ayon na magbayad ng liquidated damages na katumbas ng isang buwang sahod bilang danyos sa Employer.</Text>
                 </View>
                  <View
                     style={styles.section}
