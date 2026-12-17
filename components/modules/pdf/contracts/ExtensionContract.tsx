@@ -205,7 +205,7 @@ const ExtensionContract = ({ data }: CoeInterface) => {
                     </View>({Number(data.salary_amount).toFixed(2)})
                     <View style={styles.itemFlex}>
                         <Text>6</Text>
-                        <Text>Bilang isang Probationary Employee, ako ay makakatanggap pa rin ng <Text style={styles.boldedLinedText}><View style={{ width: 10 }} /></Text> kada araw mula sa kumpanya.</Text>
+                        <Text>Bilang isang Probationary Employee, ako ay makakatanggap pa rin ng <Text style={styles.boldedLinedText}><View style={{ width: 50 }} /></Text> kada araw mula sa kumpanya.</Text>
                     </View>
                     <View style={styles.itemFlex}>
                         <Text>7</Text>

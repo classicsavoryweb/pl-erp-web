@@ -182,7 +182,7 @@ const FirstContract = ({ data }: CoeInterface) => {
                     </View>
                     <View style={styles.itemFlex}>
                         <Text>5</Text>
-                        <Text hyphenationCallback={(word) => [word]}>Bilang isang Probationary Employee, ako ay makakatanggap ng <Text style={styles.boldedLinedText}><View style={{ width: 10 }} /></Text> kada araw mula sa kumpanya.</Text>
+                        <Text hyphenationCallback={(word) => [word]}>Bilang isang Probationary Employee, ako ay makakatanggap ng <Text style={styles.boldedLinedText}><View style={{ width: 50 }} /></Text> kada araw mula sa kumpanya.</Text>
                     </View>({Number(data.salary_amount).toFixed(2)})
                     <View style={styles.itemFlex}>
                         <Text>6</Text>
