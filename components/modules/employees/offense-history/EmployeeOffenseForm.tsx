@@ -74,7 +74,6 @@ const EmployeeOffenseForm = ({
             offense_action : Yup.string().required("Offense action is required."),
             date_served_ao : Yup.string().required("Date served of AO is required."),
             suspension_dates : Yup.string().required("Suspension dates is required."),
-            date_served_da : Yup.string().required("Date served of DA is required."),
             voided: Yup.string(),
             void_reason: Yup.string().when('voided', (voided, schema) =>
                 String(voided) === "Yes"
@@ -255,7 +254,6 @@ const EmployeeOffenseForm = ({
                 />
                 <Textfield
                     label="Remarks"
-                    required
                     name="remarks_one"
                     value={formHandler.values.remarks_one || ""}
                     error={formHandler.errors.remarks_one}
@@ -264,53 +262,41 @@ const EmployeeOffenseForm = ({
                 <Textfield
                     type="date"
                     label="Date of serve Memo 2"
-                    required
                     name="date_served_da"
                     value={formHandler.values.date_served_da || ""}
-                    error={formHandler.errors.date_served_da}
                     onChange={formHandler.handleChange}
                 />
                 <SanctionDropDown
                     label="Sanction"
-                    required
                     name="sanction_id_two"
                     value={ Number(formHandler.values.sanction_id_two) || ""}
-                    error={formHandler.errors.sanction_id_two}
                     onChange={formHandler.handleChange}
                     placeholder="select sanction"
                 />
                 <Textfield
                     label="Remarks"
-                    required
                     name="remarks_two"
                     value={formHandler.values.remarks_two || ""}
-                    error={formHandler.errors.remarks_two}
                     onChange={formHandler.handleChange}
                 />
                 <Textfield
                     type="date"
                     label="Date of serve Memo 3"
-                    required
                     name="date_memo_three"
                     value={formHandler.values.date_memo_three || ""}
-                    error={formHandler.errors.date_memo_three}
                     onChange={formHandler.handleChange}
                 />
                 <SanctionDropDown
                     label="Sanction"
-                    required
                     name="sanction_id_three"
                     value={ Number(formHandler.values.sanction_id_three) || ""}
-                    error={formHandler.errors.sanction_id_three}
                     onChange={formHandler.handleChange}
                     placeholder="select sanction"
                 />
                 <Textfield
                     label="Remarks"
-                    required
                     name="remarks_three"
                     value={formHandler.values.remarks_three || ""}
-                    error={formHandler.errors.remarks_three}
                     onChange={formHandler.handleChange}
                 />
             </Grid>
