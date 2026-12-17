@@ -37,7 +37,7 @@ const BankDetailsForm = ({
         initialValues: {
             id: "",
             bank_number: "",
-            bank_account_type_id: "",
+            bank_account_type_id: 2,
             remarks: "",
         },
         validateOnChange: false,
